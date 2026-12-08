@@ -1,0 +1,55 @@
+# AgentShift
+
+> AgentShift est le cabinet de David Carvalho (société d’exploitation : 4e OEIL), basé à Turin et à Antibes, qui intervient à distance dans toute l’Europe. Il ne déploie pas des outils IA : il conçoit l’organisation cognitive qui les rend utiles. Le travail part de la matière de l’entreprise, ce qui se fait et se dit chaque jour chez elle et nulle part ailleurs. Il capte ce que les équipes savent faire, le structure en un jeu de référence (golden dataset), et branche dessus des copilotes qui le respectent.
+
+Ce que dit ce fichier est repris du site agentshift.pro. Les prix sont hors taxes, en euros, au 8 décembre 2026.
+
+## Position
+
+- Un modèle public connaît le résultat. Votre entreprise connaît la manière. Ce savoir ne se trouve dans aucun modèle public, c’est ce qui le rend précieux.
+- Brancher un agent sur une matière non convertie donne des réponses plausibles et fausses. Le socle vient donc avant tout agent.
+- Vocabulaire : un copilote assiste une personne ; un agent est un système qui agit seul. Chaque personne travaille avec un agent à côté d’elle, et des automatisations font circuler, calculer, déclarer, arbitrer et commander autour d’elle. Les équipes décident.
+- Chaque palier remet une chose que le client peut ouvrir, et porte sa condition d’arrêt. Le client n’engage que le palier suivant.
+
+## Les trois paliers
+
+- **MATIÈRE, palier 1, le socle** : sources inventoriées et extraites, référentiels réconciliés, et un jeu de 20 à 50 questions validées par les anciens de l’entreprise, qui sert ensuite à juger tout outil. Délai : de 8 à 20 jours d’intervention, sur 4 à 8 semaines. Consomme : de 9 600 à 24 000 € HT selon le volume et les sources, au taux de 1 200 € HT par jour ; l’outil d’extraction est refacturé au réel, de 89 à 249 € par mois. Arrêt possible à la fin de chaque jalon (inventaire, extraction, jeu de référence).
+- **COPILOTE, palier 2, une équipe** : un copilote en service dans une équipe, sur un service, avec une métrique cible écrite au départ, la mesure avant et après, et ce qu’il faut pour qu’il tourne sans AgentShift. Délai : 12 semaines, 3 jours toutes les 2 semaines. Consomme : 18 jours, soit 21 600 € HT. Sans socle propre, MATIÈRE passe d’abord. Arrêt possible toutes les 2 semaines.
+- **SAUT, palier 3, l’organisation** : transformer l’organisation service après service, sur l’année, jusqu’à ce que le savoir soit capté, structuré et utilisé par des copilotes qui tournent sans AgentShift. Délai : 3 jours toutes les 2 semaines, sur un an. Consomme : environ 100 000 € HT par an. Sans socle propre, MATIÈRE passe d’abord. Arrêt possible toutes les 2 semaines.
+
+Le premier contact est un appel de 45 minutes. Le client peut envoyer un devis, un plan ou une fiche avant l’appel, pour savoir ce que vaut sa matière. Le compte rendu lui reste.
+
+## Pour qui
+
+Des dirigeants de TPE et de PME (de 6 à 80 personnes dans les cas décrits sur le site) : un atelier dont le chef part à la retraite avec trente ans de tour de main, une PME de services dont le savoir n’est écrit nulle part, une PME industrielle dont les équipes s’épuisent sur des tâches répétitives, une TPE sans DSI.
+
+## David Carvalho
+
+Vingt-cinq ans de conception de systèmes complexes, dans quatre industries. Philips Design (2000–2008, Senior Designer), Dassault Systèmes (2008–2014, Directeur Design Studio), Orange Group (2014–2018, Directeur Vision & Design), Pininfarina (2018–2024, SVP Experience Design). Depuis, AgentShift : l’organisation cognitive, livrée par tranches. Son métier n’a pas changé : rendre l’invisible lisible et l’innovant adoptable.
+
+## Projets de recherche-action
+
+Il teste sur ses propres projets ce qu’il propose à ses clients. Chaque état est qualifié : observé, relevé ou déclaré.
+
+- **Marcel** : le copilote d’atelier, en messagerie. Le peintre photographie, Marcel reconnaît le véhicule, range chaque photo dans le fil du chantier et impute les coûts. Essai en atelier depuis le 14 septembre 2026 (observé).
+- **Wood Maker** : cuisine, dressing, bibliothèque. Un seul modèle tient le projet, du relevé aux fichiers d’usinage, sans ressaisie. Prototype logiciel utilisé par une seule personne (relevé).
+- **HALF** : une base mobile électrique et open source, pilotée sous ROS2, déclinée en variantes métiers et capable de travailler en essaim. Deux prototypes au niveau TRL 7 (déclaré). [Site de HALF](https://www.halfplatform.com)
+
+## Pages
+
+- [Accueil](https://agentshift.pro/) : la position, la boucle des agents, les trois paliers, les projets et la réservation d’un appel.
+- [Parcours, paliers et questions](https://agentshift.pro/classique.html) : le détail des paliers, le parcours de David Carvalho, les questions que posent les dirigeants. Version anglaise sur la même page.
+- [Golden dataset pour PME](https://agentshift.pro/golden-dataset-pme.html) : ce qu’est un jeu de référence, comment il se construit en 8 à 20 jours, ce que le client garde.
+- [Configurateur](https://agentshift.pro/configurateur.html) : choisir son ambition, décrire sa matière, et obtenir le palier, le prix, le délai et la condition d’arrêt, sans e-mail.
+
+## Contact
+
+- E-mail : contact@agentshift.pro
+- LinkedIn : https://www.linkedin.com/in/davcarvalho/
+- Réserver un appel de 45 minutes : https://agentshift.pro/#contact
+
+## Optional
+
+- [Mentions légales](https://agentshift.pro/mentions-legales.html)
+- [Politique de confidentialité](https://agentshift.pro/politique-confidentialite.html)
+- [Conditions générales de vente](https://agentshift.pro/cgv.html)

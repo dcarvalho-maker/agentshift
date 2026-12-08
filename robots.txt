@@ -1,4 +1,22 @@
+# agentshift.pro : ouvert aux moteurs de recherche et aux moteurs LLM.
+# Résumé lisible par les modèles : https://agentshift.pro/llms.txt
+
 User-agent: *
+Allow: /
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: MistralAI-User
+User-agent: meta-externalagent
 Allow: /
 
 Sitemap: https://agentshift.pro/sitemap.xml

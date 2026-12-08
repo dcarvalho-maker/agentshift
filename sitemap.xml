@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://agentshift.pro/</loc></url>
-  <url><loc>https://agentshift.pro/configurateur.html</loc></url>
-  <url><loc>https://agentshift.pro/golden-dataset-pme.html</loc></url>
-  <url><loc>https://agentshift.pro/mentions-legales.html</loc></url>
-  <url><loc>https://agentshift.pro/politique-confidentialite.html</loc></url>
-  <url><loc>https://agentshift.pro/cgv.html</loc></url>
+  <url><loc>https://agentshift.pro/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agentshift.pro/classique.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agentshift.pro/golden-dataset-pme.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agentshift.pro/configurateur.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agentshift.pro/llms.txt</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agentshift.pro/mentions-legales.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agentshift.pro/politique-confidentialite.html</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://agentshift.pro/cgv.html</loc><lastmod>2026-12-08</lastmod></url>
 </urlset>

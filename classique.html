@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://agentshift.pro/">
+<title>AgentShift · Votre matière, avant vos outils IA</title>
+<meta name="description" content="Je ne déploie pas des outils IA. Je conçois l’organisation cognitive qui les rend utiles. Elle part de votre matière : ce qui se fait et se dit chez vous.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AgentShift">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://agentshift.pro/">
+<meta property="og:title" content="Un modèle public connaît le résultat. Votre entreprise connaît la manière.">
+<meta property="og:description" content="Je ne déploie pas des outils IA. Je conçois l’organisation cognitive qui les rend utiles. Elle part de votre matière : ce qui se fait et se dit chez vous.">
+<meta property="og:image" content="https://agentshift.pro/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="David Carvalho, fondateur d’AgentShift">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://agentshift.pro/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #DBBF6A;
+    --gold-muted: #B89B45;
+    --gold-glow: rgba(201, 168, 76, 0.12);
+    --gold-glow-strong: rgba(201, 168, 76, 0.25);
+    --charcoal: #2B2B2D;
+    --charcoal-deep: #1E1E20;
+    --charcoal-mid: #252527;
+    --bg: #1E1E20;
+    --bg-alt: #242426;
+    --text-primary: #F2EFE8;
+    --text-secondary: #A09B90;
+    --text-muted: #6B675E;
+    --text-on-gold: #1E1E20;
+    --border: rgba(242, 239, 232, 0.07);
+    --border-gold: rgba(201, 168, 76, 0.25);
+    --font-display: 'Manrope', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  img, video, canvas, svg, iframe {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.7;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Grain */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999;
+  }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 0.9rem 2.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: transparent;
+    transition: background 0.4s, border-color 0.4s, backdrop-filter 0.4s;
+    border-bottom: 1px solid transparent;
+  }
+
+  nav.scrolled {
+    background: rgba(30, 30, 32, 0.85);
+    backdrop-filter: blur(24px);
+    border-bottom-color: var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-display); font-weight: 800; font-size: 1.2rem;
+    letter-spacing: -0.02em; color: var(--text-primary); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links { display: flex; align-items: center; gap: 1.8rem; list-style: none; }
+  .nav-links a {
+    color: rgba(242, 239, 232, 0.7); text-decoration: none;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.07em;
+    text-transform: uppercase; transition: color 0.3s; font-family: var(--font-display);
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-right { display: flex; align-items: center; gap: 0.6rem; }
+
+  .lang-toggle {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(242,239,232,0.7); padding: 0.3rem 0.65rem; border-radius: 5px;
+    font-size: 0.72rem; font-family: var(--font-display); font-weight: 700;
+    cursor: pointer; transition: all 0.3s; letter-spacing: 0.06em;
+  }
+  .lang-toggle:hover { border-color: var(--gold); color: var(--gold); }
+
+  .menu-toggle {
+    display: none; background: none; border: none;
+    color: var(--text-primary); font-size: 1.4rem; cursor: pointer;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: clip;
+    background: var(--bg);
+  }
+
+  .hero-img {
+    width: 100%;
+    display: block;
+  }
+
+  /* Pluie de chiffres en code, par-dessus la photo et sous le titre. */
+  .hero-pluie { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+  @media (prefers-reduced-motion: reduce) { .hero-pluie { display: none; } }
+
+  .hero-title-overlay {
+    position: absolute;
+    inset: 0;
+    padding: 6rem 3rem 2rem;
+    text-align: left;
+    z-index: 10;
+    overflow: clip;
+    /* Le calque couvre tout le hero : sans ceci il intercepte les clics
+       destines aux boutons de .hero-cta-bar, qui paraissent alors inertes. */
+    pointer-events: none;
+  }
+
+  .hero-title-overlay h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.95rem, 4.7vw, 3.35rem);
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+    text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+    max-width: 660px;
+  }
+
+  .hero-title-overlay h1 span {
+    color: #56524b;
+  }
+
+  /* Bouton vers le configurateur, sous l'accroche : le calque est inerte aux clics, pas le bouton. */
+  .hero-title-overlay .hero-config-btn { pointer-events: auto; margin-top: 1.5rem; padding: 0.95rem 1.7rem; font-size: 0.85rem;
+    background: var(--charcoal-deep); color: var(--gold); border: 1px solid var(--charcoal-deep); box-shadow: 0 6px 24px rgba(0,0,0,0.35); }
+  .hero-title-overlay .hero-config-btn:hover, .hero-title-overlay .hero-config-btn:focus-visible { background: var(--charcoal); color: var(--gold-light); }
+
+  /* CTA bar floating at bottom of hero */
+  .hero-cta-bar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    z-index: 20;
+    width: 100%;
+    max-width: 100%;
+    padding: 1.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-cta-text {
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    max-width: 500px;
+  }
+
+  .hero-cta-text strong { color: var(--text-primary); font-weight: 700; }
+
+  .hero-cta-buttons {
+    display: flex; gap: 0.75rem; flex-shrink: 0;
+  }
+  .hero-cta-buttons .hero-config-mobile { display: none; }
+
+  .btn-gold {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.8rem 1.5rem; background: var(--gold); color: var(--text-on-gold);
+    font-family: var(--font-display); font-weight: 700; font-size: 0.78rem;
+    letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none;
+    border-radius: 6px; border: none; cursor: pointer; transition: all 0.3s;
+  }
+  .btn-gold:hover {
+    background: var(--gold-light); transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(201,168,76,0.3);
+  }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.8rem 1.5rem;
+    background: rgba(255,255,255,0.05); backdrop-filter: blur(8px);
+    color: var(--text-primary); font-family: var(--font-display);
+    font-weight: 600; font-size: 0.78rem; letter-spacing: 0.05em;
+    text-transform: uppercase; text-decoration: none;
+    border-radius: 6px; border: 1px solid rgba(255,255,255,0.1);
+    cursor: pointer; transition: all 0.3s;
+  }
+  .btn-ghost:hover {
+    border-color: var(--gold); color: var(--gold);
+    background: rgba(201,168,76,0.06);
+  }
+
+  /* ============ SECTIONS ============ */
+  section { padding: 5.5rem 2.5rem; }
+  .container { max-width: 1080px; margin: 0 auto; }
+
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-display); font-size: 0.66rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  .section-tag::before { content: ''; width: 20px; height: 2px; background: var(--gold); }
+
+  .section-title {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 0.75rem;
+  }
+
+  .section-desc {
+    color: var(--text-secondary); max-width: 520px;
+    font-size: 0.95rem; line-height: 1.8; margin-bottom: 2.5rem;
+  }
+
+  /* ============ INTRO STRIP ============ */
+  .intro-strip {
+    background: var(--bg-alt);
+    border-bottom: 1px solid var(--border);
+    padding: 3.5rem 2.5rem;
+  }
+
+  .intro-inner {
+    max-width: 800px; margin: 0 auto; text-align: center;
+  }
+
+  .intro-inner p {
+    font-size: 1.2rem; line-height: 1.7;
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+  }
+
+  .intro-inner p strong {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .intro-inner p em {
+    color: var(--gold);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* ============ PILLARS ============ */
+  .pillars { background: var(--charcoal); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .pillar-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+
+  .pillar-card {
+    padding: 2rem 1.5rem; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--charcoal-deep);
+    transition: all 0.4s; position: relative; overflow: hidden;
+  }
+  .pillar-card::after {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.5s;
+  }
+  .pillar-card:hover { border-color: var(--border-gold); transform: translateY(-4px); box-shadow: 0 10px 35px rgba(0,0,0,0.3); }
+  .pillar-card:hover::after { transform: scaleX(1); }
+
+  .pillar-num {
+    font-family: var(--font-display); font-weight: 800; font-size: 2.8rem;
+    color: var(--gold); opacity: 0.55; line-height: 1; margin-bottom: 0.6rem;
+    transition: opacity 0.5s;
+  }
+  .pillar-card:hover .pillar-num { opacity: 1; }
+  .pillar-card h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; margin-bottom: 0.6rem; }
+  .pillar-card p { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.7; }
+  .pillar-card p + p { margin-top: 0.55rem; }
+  .pillar-card p strong { color: var(--text-primary); font-weight: 600; }
+  .pillar-card .palier-lien { color: var(--gold); text-decoration: none; font-weight: 600; }
+  .pillar-card .palier-lien:hover { color: var(--gold-light); }
+  .paliers-sortie { margin-top: 2rem; text-align: center; }
+
+  /* ============ ABOUT ============ */
+  .about-layout { display: grid; grid-template-columns: 1fr 1.6fr; gap: 3.5rem; align-items: start; }
+
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .stat-box {
+    padding: 1.3rem 1rem; background: var(--charcoal);
+    border: 1px solid var(--border); border-radius: 8px;
+    text-align: center; transition: border-color 0.3s;
+  }
+  .stat-box:hover { border-color: var(--border-gold); }
+  .stat-sous { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
+  .stat-sous .stat-num { font-size: 1.35rem; }
+  .stat-num { font-family: var(--font-display); font-weight: 800; font-size: 2rem; color: var(--gold); line-height: 1; }
+  .stat-lbl { font-size: 0.7rem; color: var(--text-secondary); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 500; }
+
+  .method-badge {
+    margin-top: 1.25rem; padding: 1.1rem;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.02));
+    border: 1px solid var(--border-gold); border-radius: 8px; text-align: center;
+  }
+  .method-badge-tag { font-family: var(--font-display); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+  .method-badge-val { font-family: var(--font-display); font-weight: 800; font-size: 0.92rem; }
+
+  .about-text p { color: var(--text-secondary); margin-bottom: 1.15rem; font-size: 0.93rem; }
+
+  .timeline { margin-top: 3.5rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .tl-item { position: relative; padding: 1.4rem 1.2rem 0 0; border-top: 2px solid var(--border-gold); }
+  .tl-item::before { content: ''; position: absolute; left: 0; top: -7px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 3px solid var(--bg); }
+  .tl-item.tl-now { border-top-color: var(--gold); }
+  .tl-item.tl-now::before { width: 16px; height: 16px; top: -9px; box-shadow: 0 0 0 4px var(--gold-glow); }
+  .tl-year { font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+  .tl-role { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; line-height: 1.35; }
+  .tl-co { color: var(--text-secondary); font-size: 0.82rem; margin-top: 0.2rem; }
+  @media (max-width: 760px) {
+    .timeline { grid-template-columns: repeat(5, 72%); overflow-x: auto; scroll-snap-type: x mandatory; padding-top: 10px; scrollbar-width: thin; }
+    .tl-item { scroll-snap-align: start; }
+  }
+  .li-bronze { margin-left: auto; display: inline-flex; align-self: center; line-height: 0; border-radius: 4px; transition: transform .2s ease, filter .2s ease; }
+  .li-bronze:hover, .li-bronze:focus-visible { transform: translateY(-2px); filter: brightness(1.15); }
+  .li-bronze:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+  .brand-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+  .brand-chip {
+    padding: 0.3rem 0.7rem; border: 1px solid var(--border); border-radius: 4px;
+    font-family: var(--font-display); font-size: 0.68rem; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); transition: all 0.3s;
+  }
+  .brand-chip:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonials-section { background: var(--charcoal); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .test-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .test-card { padding: 1.75rem; background: var(--charcoal-deep); border: 1px solid var(--border); border-radius: 10px; transition: all 0.4s; }
+  .test-card:hover { border-color: var(--border-gold); transform: translateY(-3px); }
+  .test-quote { font-size: 0.9rem; line-height: 1.75; color: var(--text-secondary); font-style: italic; margin-bottom: 1.25rem; padding-left: 1.1rem; border-left: 2px solid var(--gold); }
+  .test-author { display: flex; align-items: center; gap: 0.65rem; }
+  .test-av { width: 36px; height: 36px; border-radius: 50%; background: var(--gold-glow); border: 1px solid var(--border-gold); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 0.72rem; color: var(--gold); }
+  .test-name { font-family: var(--font-display); font-weight: 700; font-size: 0.85rem; }
+  .test-role { font-size: 0.72rem; color: var(--text-muted); }
+  .test-closing { margin-top: 2.5rem; padding: 1.9rem 2rem; background: var(--charcoal-deep); border: 1px solid var(--border-gold); border-radius: 10px; font-size: 0.93rem; line-height: 1.8; color: var(--text-secondary); }
+
+  /* ============ CONTACT ============ */
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-layout > * { min-width: 0; }
+  .contact-info p { color: var(--text-secondary); font-size: 0.93rem; margin-bottom: 1.75rem; line-height: 1.7; }
+  .c-row { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 0.9rem; color: var(--text-secondary); font-size: 0.88rem; }
+  .c-icon { width: 34px; height: 34px; border-radius: 7px; background: var(--gold-glow); border: 1px solid rgba(201,168,76,0.12); display: flex; align-items: center; justify-content: center; font-size: 0.82rem; flex-shrink: 0; }
+
+  .cal-box {
+    background: transparent; border: none; border-radius: 0;
+    padding: 0; min-height: auto; min-width: 0;
+  }
+
+  /* ============ BOOKING WIDGET ============ */
+  .booking-widget {
+    width: 100%;
+    max-width: 480px;
+    min-width: 0;
+    background: var(--charcoal-deep);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .booking-header {
+    padding: 1.5rem 1.5rem 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .booking-header h3 {
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 1.15rem;
+    color: var(--text-primary); margin-bottom: 0.3rem;
+  }
+  .booking-header p {
+    font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;
+  }
+  .booking-header .booking-duration {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    margin-top: 0.5rem; padding: 0.25rem 0.65rem;
+    background: var(--gold-glow); border: 1px solid var(--border-gold);
+    border-radius: 20px; font-family: var(--font-display);
+    font-size: 0.75rem; font-weight: 600; color: var(--gold); letter-spacing: 0.03em;
+  }
+  .booking-steps {
+    display: flex; gap: 0.5rem; padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .booking-step {
+    flex: 1; height: 3px; background: var(--border);
+    border-radius: 2px; transition: background 0.4s ease;
+  }
+  .booking-step.active { background: var(--gold); }
+  .booking-step.done { background: var(--gold-muted); }
+  .booking-body {
+    padding: 1.25rem 1.5rem; min-height: 320px; position: relative;
+    min-width: 0; overflow-x: hidden;
+  }
+  .booking-loading {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 1rem; min-height: 280px;
+    color: var(--text-secondary); font-size: 0.9rem;
+  }
+  .booking-spinner {
+    width: 32px; height: 32px;
+    border: 2.5px solid var(--border); border-top-color: var(--gold);
+    border-radius: 50%; animation: booking-spin 0.8s linear infinite;
+  }
+  @keyframes booking-spin { to { transform: rotate(360deg); } }
+  .booking-dates {
+    display: flex; gap: 0.5rem; overflow-x: auto;
+    padding-bottom: 0.75rem; margin-bottom: 1rem;
+    scrollbar-width: thin; scrollbar-color: var(--gold-muted) transparent;
+  }
+  .booking-dates::-webkit-scrollbar { height: 4px; }
+  .booking-dates::-webkit-scrollbar-thumb { background: var(--gold-muted); border-radius: 2px; }
+  .booking-date-btn {
+    flex-shrink: 0; display: flex; flex-direction: column;
+    align-items: center; gap: 0.15rem; padding: 0.6rem 0.85rem;
+    background: transparent; border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text-secondary);
+    cursor: pointer; transition: all 0.25s ease; min-width: 68px;
+  }
+  .booking-date-btn:hover { border-color: var(--border-gold); color: var(--text-primary); }
+  .booking-date-btn.selected {
+    background: var(--gold-glow); border-color: var(--gold); color: var(--gold);
+  }
+  .booking-date-btn .weekday {
+    font-family: var(--font-display); font-size: 0.65rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .booking-date-btn .day {
+    font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; line-height: 1;
+  }
+  .booking-date-btn .month {
+    font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .booking-times {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
+    gap: 0.5rem; max-height: 220px; overflow-y: auto; padding-right: 0.25rem;
+    min-width: 0;
+    scrollbar-width: thin; scrollbar-color: var(--gold-muted) transparent;
+  }
+  .booking-times::-webkit-scrollbar { width: 4px; }
+  .booking-times::-webkit-scrollbar-thumb { background: var(--gold-muted); border-radius: 2px; }
+  .booking-time-btn {
+    padding: 0.6rem 0.5rem; background: transparent;
+    border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text-secondary); font-family: var(--font-body);
+    font-size: 0.85rem; font-weight: 500; cursor: pointer;
+    transition: all 0.25s ease; text-align: center;
+  }
+  .booking-time-btn:hover {
+    border-color: var(--border-gold); color: var(--text-primary);
+    background: var(--gold-glow);
+  }
+  .booking-time-btn.selected {
+    background: var(--gold); border-color: var(--gold);
+    color: var(--charcoal-deep); font-weight: 700;
+  }
+  .booking-no-slots {
+    text-align: center; color: var(--text-muted); font-size: 0.85rem; padding: 2rem 0;
+  }
+  .booking-form { display: flex; flex-direction: column; gap: 0.85rem; }
+  .booking-field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+  .booking-field label {
+    font-family: var(--font-display); font-size: 0.72rem; font-weight: 600;
+    color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .booking-field input,
+  .booking-field select,
+  .booking-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.65rem 0.85rem; background: var(--bg-alt);
+    border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text-primary); font-family: var(--font-body);
+    font-size: 0.9rem; transition: border-color 0.25s ease; outline: none;
+  }
+  .booking-field input:focus,
+  .booking-field select:focus,
+  .booking-field textarea:focus { border-color: var(--gold); }
+  .booking-field input::placeholder,
+  .booking-field textarea::placeholder { color: var(--text-muted); }
+  .booking-field textarea { resize: vertical; min-height: 60px; }
+  .booking-field select {
+    cursor: pointer; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23A09B90' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.85rem center; padding-right: 2.2rem;
+  }
+  .booking-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+  .booking-tz { margin-bottom: 1rem; }
+  .booking-tz-note { font-size: 0.78rem; color: var(--text-secondary); margin-top: 0.15rem; }
+  .booking-tz-nice { display: block; font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.3rem; }
+  .booking-recap {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.75rem 1rem; background: var(--gold-glow);
+    border: 1px solid var(--border-gold); border-radius: 10px; margin-bottom: 0.5rem;
+  }
+  .booking-recap-icon { font-size: 1.4rem; flex-shrink: 0; }
+  .booking-recap-text {
+    font-size: 0.82rem; line-height: 1.5; color: var(--text-primary);
+  }
+  .booking-recap-text strong { color: var(--gold); font-weight: 600; }
+  .booking-actions {
+    display: flex; gap: 0.75rem; padding: 1rem 1.5rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .booking-btn {
+    flex: 1; padding: 0.75rem 1rem; border-radius: 8px;
+    font-family: var(--font-display); font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; transition: all 0.3s ease; text-align: center; border: none;
+  }
+  .booking-btn-gold { background: var(--gold); color: var(--charcoal-deep); }
+  .booking-btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .booking-btn-gold:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+  .booking-btn-ghost {
+    background: transparent; border: 1px solid var(--border); color: var(--text-secondary);
+  }
+  .booking-btn-ghost:hover { border-color: var(--border-gold); color: var(--text-primary); }
+  .booking-confirmation {
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; gap: 1rem; padding: 2rem 0;
+  }
+  .booking-confirmation-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--gold-glow); border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+  }
+  .booking-confirmation h4 {
+    font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--gold);
+  }
+  .booking-confirmation p {
+    font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; max-width: 320px;
+  }
+  .booking-confirmation .booking-conf-details {
+    padding: 0.85rem 1.2rem; background: var(--bg-alt);
+    border: 1px solid var(--border); border-radius: 10px;
+    font-size: 0.85rem; line-height: 1.8; color: var(--text-primary);
+  }
+  .booking-error { text-align: center; padding: 2rem; color: var(--text-secondary); }
+  .booking-error p { margin-bottom: 1rem; font-size: 0.9rem; }
+
+  @media (max-width: 520px) {
+    .booking-widget { border-radius: 12px; }
+    .booking-header, .booking-body, .booking-actions { padding-left: 1rem; padding-right: 1rem; }
+    .booking-row { grid-template-columns: 1fr; }
+    .booking-date-btn { min-width: 58px; padding: 0.5rem 0.65rem; }
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    padding: 2rem 2.5rem; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+  }
+  footer p { color: var(--text-muted); font-size: 0.75rem; }
+  footer a { color: var(--gold); text-decoration: none; }
+  .footer-meta { font-family: var(--font-display); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+
+  /* ============ ANIMATIONS ============ */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: all 0.65s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .pillar-grid { grid-template-columns: 1fr; }
+    .about-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .test-grid { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .hero-cta-bar { flex-direction: column; text-align: center; padding: 1.25rem 1.5rem; }
+    .hero-cta-text { max-width: 100%; }
+  }
+  @media (max-width: 680px) {
+    /* Sur téléphone, le hero s'empile : titre pleine largeur, photo en dessous, puis texte et boutons. */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      background: var(--bg);
+      overflow: clip;
+    }
+    .hero-title-overlay {
+      position: static;
+      order: 1;
+      padding: 4.6rem 1.25rem 1.25rem;
+      background: none;
+    }
+    .hero-title-overlay h1 {
+      font-size: clamp(1.5rem, 9vw, 2.6rem);
+      line-height: 1.08;
+      max-width: none;
+      margin: 0;
+      text-align: left;
+      letter-spacing: -0.02em;
+      text-shadow: none;
+    }
+    .hero-title-overlay h1 span { color: var(--gold); }
+    .hero-title-overlay .hero-config-btn { display: none; }
+    .hero-img {
+      order: 2;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: 54% center;
+      filter: none;
+    }
+    .hero-cta-bar {
+      position: static;
+      order: 3;
+      width: 100%;
+      padding: 1.25rem 1.25rem 1.75rem;
+      background: none;
+      gap: 1rem;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-cta-text {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      max-width: 18.5rem;
+      width: 100%;
+      margin: 0 auto;
+      text-align: center;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.32);
+    }
+    .hero-cta-buttons {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .hero-cta-buttons a {
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-cta-buttons .hero-config-mobile { display: inline-flex; color: var(--gold); border-color: var(--border-gold); }
+    nav { padding: 0.8rem 1rem; }
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0;
+      background: rgba(30,30,32,0.96); backdrop-filter: blur(20px);
+      padding: 1rem; gap: 0.6rem; border-bottom: 1px solid var(--border);
+    }
+    .menu-toggle { display: block; }
+    section { padding: 3.5rem 1.25rem; }
+    .intro-strip { padding: 2.5rem 1.25rem; }
+    .intro-inner p { font-size: 1rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+<!-- SITE:RECHERCHE:CSS --><style id="recherche-css">
+  .recherche { background: var(--charcoal-deep); }
+  .rc-grille { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+  .rc-carte { perspective: 1400px; min-height: 30rem; cursor: pointer; }
+  .rc-interieur { position: relative; height: 100%; min-height: 30rem; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.4,.2,.2,1); }
+  .rc-carte.retournee .rc-interieur { transform: rotateY(180deg); }
+  .rc-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 12px; border: 1px solid var(--border); background: var(--charcoal); overflow: hidden; display: flex; flex-direction: column; }
+  .rc-carte:hover .rc-face { border-color: var(--border-gold); }
+  .rc-recto img { width: 100%; aspect-ratio: 8 / 5; height: auto; object-fit: cover; display: block; }
+  .rc-titres { padding: 1.4rem 1.5rem 0; flex: 1; }
+  .rc-nom { font-family: var(--font-display); font-weight: 800; font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+  .rc-titre { font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; line-height: 1.3; }
+  .rc-retourner, .rc-revenir { font: inherit; font-family: var(--font-display); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.04em; color: var(--gold); background: none; border: 0; padding: 0; cursor: pointer; }
+  .rc-retourner { align-self: flex-start; margin: 1rem 1.5rem 1.4rem; }
+  .rc-retourner:focus-visible, .rc-revenir:focus-visible, .rc-lien:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .rc-verso { transform: rotateY(180deg); padding: 1.5rem; gap: 0.7rem; overflow-y: auto; background: linear-gradient(160deg, var(--charcoal), var(--charcoal-deep)); border-color: var(--border-gold); }
+  .rc-texte { font-size: 0.9rem; line-height: 1.65; color: var(--text-primary); }
+  .rc-etiquette { font-family: var(--font-display); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-top: 0.3rem; }
+  .rc-valeur { font-size: 0.88rem; line-height: 1.6; color: var(--text-secondary); }
+  .rc-etat { font-size: 0.78rem; line-height: 1.5; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 0.7rem; margin-top: auto; }
+  .rc-pied { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+  .rc-lien { font-family: var(--font-display); font-weight: 700; font-size: 0.82rem; color: var(--gold); text-decoration: none; }
+  .rc-lien:hover { color: var(--gold-light); }
+  .rc-lien-attente { color: var(--text-muted); font-weight: 600; }
+  @media (max-width: 900px) { .rc-grille { grid-template-columns: 1fr; max-width: 30rem; margin-inline: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rc-interieur { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#" class="nav-logo">Agent<span>Shift</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#pillars" data-fr="Approche" data-en="Approach">Approche</a></li>
+    <li><a href="#about" data-fr="Parcours" data-en="About">Parcours</a></li>
+    <li><a href="#testimonials" data-fr="Questions" data-en="Questions">Questions</a></li>
+    <li><a href="golden-dataset-pme.html" data-fr="Golden dataset" data-en="Golden dataset">Golden dataset</a></li>
+    <li><a href="configurateur.html" data-fr="Configurateur" data-en="Configurator">Configurateur</a></li>
+    <li><a href="#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="lang-toggle" id="langToggle" onclick="toggleLang()">EN</button>
+    <button class="menu-toggle" id="menuToggle" onclick="toggleMenu()">&#9776;</button>
+  </div>
+</nav>
+
+<!-- HERO = THE IMAGE, AS-IS -->
+<section class="hero">
+  <video class="hero-img" autoplay muted loop playsinline preload="auto" poster="hero-affiche.jpg" width="1280" height="720" aria-label="David Carvalho lève les yeux, pointe du doigt vers vous, puis ouvre les bras">
+    <source src="hero-boucle.mp4" type="video/mp4">
+    <img src="hero-affiche.jpg" alt="David Carvalho">
+  </video>
+  <canvas class="hero-pluie" aria-hidden="true"></canvas>
+  <div class="hero-title-overlay">
+    <h1 data-fr="Un modèle public<br>connaît le résultat.<br><span>Votre entreprise connaît la manière.</span>" data-en="A public model<br>knows the result.<br><span>Your company knows the way.</span>">Un modèle public<br>connaît le résultat.<br><span>Votre entreprise connaît la manière.</span></h1>
+    <a href="configurateur.html" class="btn-gold hero-config-btn" data-fr="Évaluer ma matière →" data-en="Assess my material →">Évaluer ma matière →</a>
+  </div>
+  <div class="hero-cta-bar">
+    <div class="hero-cta-text" data-fr="Je capte ce que vos équipes savent faire, je le structure en un <strong>jeu de référence</strong>, et je branche dessus des <strong>copilotes</strong> qui le respectent." data-en="I capture what your teams know how to do, structure it into a <strong>reference set</strong>, and connect <strong>copilots</strong> that respect it.">Je capte ce que vos équipes savent faire, je le structure en un <strong>jeu de référence</strong>, et je branche dessus des <strong>copilotes</strong> qui le respectent.</div>
+    <div class="hero-cta-buttons">
+      <a href="configurateur.html" class="btn-ghost hero-config-mobile" data-fr="Évaluer ma matière →" data-en="Assess my material →">Évaluer ma matière →</a>
+      <a href="#contact" class="btn-gold" data-fr="Réserver un appel →" data-en="Book a call →">Réserver un appel →</a>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <div class="intro-inner reveal">
+    <p data-fr="Je ne déploie pas des outils IA. Je conçois l’<em>organisation cognitive</em> qui les rend utiles. Elle part de votre matière : ce qui se fait et se dit chaque jour chez vous, et nulle part ailleurs." data-en="I don’t deploy AI tools. I design the <em>cognitive organization</em> that makes them useful. It starts from your material: what is done and said every day in your company, and nowhere else.">Je ne déploie pas des outils IA. Je conçois l’<em>organisation cognitive</em> qui les rend utiles. Elle part de votre matière : ce qui se fait et se dit chaque jour chez vous, et nulle part ailleurs.</p>
+  </div>
+</div>
+
+<!-- PALIERS -->
+<section class="pillars" id="pillars">
+  <div class="container">
+    <div class="section-tag" data-fr="Approche" data-en="Approach">Approche</div>
+    <h2 class="section-title reveal" data-fr="Trois paliers, chacun avec sa condition d’arrêt" data-en="Three tiers, each with its own stop condition">Trois paliers, chacun avec sa condition d’arrêt</h2>
+    <p class="section-desc reveal" data-fr="Chaque palier remet une chose que vous pouvez ouvrir. Vous n’engagez que le suivant." data-en="Each tier hands over something you can open. You only commit to the next one.">Chaque palier remet une chose que vous pouvez ouvrir. Vous n’engagez que le suivant.</p>
+    <div class="pillar-grid">
+      <div class="pillar-card reveal">
+        <div class="pillar-num">01</div>
+        <h3 data-fr="MATIÈRE" data-en="MATIÈRE">MATIÈRE</h3>
+        <p data-fr="Un socle propre et vérifié, avant tout agent. Brancher un agent sur une matière non convertie donne des réponses plausibles et fausses." data-en="A clean, verified foundation, before any agent. Plugging an agent into unconverted material gives plausible and wrong answers.">Un socle propre et vérifié, avant tout agent. Brancher un agent sur une matière non convertie donne des réponses plausibles et fausses.</p>
+        <p data-fr="<strong>Vous obtenez :</strong> vos sources inventoriées et extraites, vos référentiels réconciliés, et un jeu de 20 à 50 questions validées par vos anciens, qui servira à juger tout outil futur." data-en="<strong>You get:</strong> your sources inventoried and extracted, your reference data reconciled, and a set of 20 to 50 questions validated by your senior staff, used to judge any future tool."><strong>Vous obtenez :</strong> vos sources inventoriées et extraites, vos référentiels réconciliés, et un jeu de 20 à 50 questions validées par vos anciens, qui servira à juger tout outil futur.</p>
+        <p data-fr="<strong>Délai :</strong> de huit à vingt jours d’intervention, sur quatre à huit semaines." data-en="<strong>Timeframe:</strong> eight to twenty days of work, over four to eight weeks."><strong>Délai :</strong> de huit à vingt jours d’intervention, sur quatre à huit semaines.</p>
+        <p data-fr="<strong>Ce que ça consomme :</strong> de 9 600 à 24 000 € HT selon le volume et les sources, au taux de 1 200 € HT par jour. L’outil d’extraction est refacturé au réel, de 89 à 249 € par mois." data-en="<strong>What it takes:</strong> €9,600 to €24,000 excl. VAT depending on volume and sources, at €1,200 excl. VAT per day. The extraction tool is passed on at cost, €89 to €249 per month."><strong>Ce que ça consomme :</strong> de 9 600 à 24 000 € HT selon le volume et les sources, au taux de 1 200 € HT par jour. L’outil d’extraction est refacturé au réel, de 89 à 249 € par mois.</p>
+        <!-- À COMPLÉTER : le temps que ce palier demande à vos équipes (personnes, demi-journées). Le configurateur ne donne que le prix. -->
+        <p data-fr="<strong>Condition d’arrêt :</strong> à la fin de chaque jalon (inventaire, extraction, jeu de référence). Vous gardez ce qui est livré." data-en="<strong>Stop condition:</strong> at the end of each milestone (inventory, extraction, reference set). You keep what has been delivered."><strong>Condition d’arrêt :</strong> à la fin de chaque jalon (inventaire, extraction, jeu de référence). Vous gardez ce qui est livré.</p>
+        <p><a href="golden-dataset-pme.html" class="palier-lien" data-fr="Le jeu de référence, en détail →" data-en="The reference set, in detail →">Le jeu de référence, en détail →</a></p>
+      </div>
+      <div class="pillar-card reveal">
+        <div class="pillar-num">02</div>
+        <h3 data-fr="COPILOTE" data-en="COPILOT">COPILOTE</h3>
+        <p data-fr="Un copilote dans une équipe, sur un service, avec une métrique cible écrite au départ." data-en="A copilot in one team, on one department, with a target metric written down at the start.">Un copilote dans une équipe, sur un service, avec une métrique cible écrite au départ.</p>
+        <p data-fr="<strong>Vous obtenez :</strong> un copilote en service dans une équipe, la mesure avant et après, et ce qu’il faut pour qu’il tourne sans nous." data-en="<strong>You get:</strong> a copilot in service in one team, the measurement before and after, and what it takes for it to run without us."><strong>Vous obtenez :</strong> un copilote en service dans une équipe, la mesure avant et après, et ce qu’il faut pour qu’il tourne sans nous.</p>
+        <p data-fr="<strong>Délai :</strong> douze semaines, trois jours toutes les deux semaines." data-en="<strong>Timeframe:</strong> twelve weeks, three days every two weeks."><strong>Délai :</strong> douze semaines, trois jours toutes les deux semaines.</p>
+        <p data-fr="<strong>Ce que ça consomme :</strong> 18 jours, soit 21 600 € HT. Sans socle propre, MATIÈRE passe d’abord." data-en="<strong>What it takes:</strong> 18 days, i.e. €21,600 excl. VAT. Without a clean foundation, MATIÈRE comes first."><strong>Ce que ça consomme :</strong> 18 jours, soit 21 600 € HT. Sans socle propre, MATIÈRE passe d’abord.</p>
+        <!-- À COMPLÉTER : le temps que ce palier demande à vos équipes (personnes, demi-journées). Le configurateur ne donne que le prix. -->
+        <p data-fr="<strong>Condition d’arrêt :</strong> toutes les deux semaines. Vous gardez le copilote et sa mesure." data-en="<strong>Stop condition:</strong> every two weeks. You keep the copilot and its measurement."><strong>Condition d’arrêt :</strong> toutes les deux semaines. Vous gardez le copilote et sa mesure.</p>
+      </div>
+      <div class="pillar-card reveal">
+        <div class="pillar-num">03</div>
+        <h3 data-fr="SAUT" data-en="LEAP">SAUT</h3>
+        <p data-fr="Transformer l’organisation, service après service, sur l’année." data-en="Transforming the organization, department by department, over the year.">Transformer l’organisation, service après service, sur l’année.</p>
+        <p data-fr="<strong>Vous obtenez :</strong> une organisation où le savoir est capté, structuré et utilisé par des copilotes qui tournent sans nous." data-en="<strong>You get:</strong> an organization where knowledge is captured, structured and used by copilots that run without us."><strong>Vous obtenez :</strong> une organisation où le savoir est capté, structuré et utilisé par des copilotes qui tournent sans nous.</p>
+        <p data-fr="<strong>Délai :</strong> trois jours toutes les deux semaines, sur un an." data-en="<strong>Timeframe:</strong> three days every two weeks, over one year."><strong>Délai :</strong> trois jours toutes les deux semaines, sur un an.</p>
+        <p data-fr="<strong>Ce que ça consomme :</strong> environ 100 000 € HT par an. Sans socle propre, MATIÈRE passe d’abord." data-en="<strong>What it takes:</strong> about €100,000 excl. VAT per year. Without a clean foundation, MATIÈRE comes first."><strong>Ce que ça consomme :</strong> environ 100 000 € HT par an. Sans socle propre, MATIÈRE passe d’abord.</p>
+        <!-- À COMPLÉTER : le temps que ce palier demande à vos équipes (personnes, demi-journées). Le configurateur ne donne que le prix. -->
+        <p data-fr="<strong>Condition d’arrêt :</strong> toutes les deux semaines. Vous gardez tout ce qui est livré." data-en="<strong>Stop condition:</strong> every two weeks. You keep everything that has been delivered."><strong>Condition d’arrêt :</strong> toutes les deux semaines. Vous gardez tout ce qui est livré.</p>
+      </div>
+    </div>
+    <p class="paliers-sortie reveal"><a href="configurateur.html" class="btn-ghost" data-fr="Trouver mon palier dans le configurateur →" data-en="Find my tier in the configurator →">Trouver mon palier dans le configurateur →</a></p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-visual reveal">
+        <div class="about-stats">
+          <div class="stat-box" style="grid-column: 1 / -1;">
+            <div class="stat-num">25</div><div class="stat-lbl" data-fr="Ans d’expérience" data-en="Years of experience">Ans d’expérience</div>
+            <div class="stat-sous">
+              <div><div class="stat-num">4</div><div class="stat-lbl" data-fr="Industries" data-en="Industries">Industries</div></div>
+              <div><div class="stat-num">50/50</div><div class="stat-lbl" data-fr="R&amp;D en entreprise et entrepreneur" data-en="Corporate R&amp;D and entrepreneur">R&amp;D en entreprise et entrepreneur</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="method-badge">
+          <div class="method-badge-tag" data-fr="Chez" data-en="At">Chez</div>
+          <div class="method-badge-val">Philips · Dassault Systèmes · Orange · Pininfarina</div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <div class="section-tag" data-fr="Parcours" data-en="About">Parcours</div>
+        <h2 class="section-title" data-fr="Du design industriel à l’intelligence organisationnelle" data-en="From industrial design to organizational intelligence">Du design industriel à l’intelligence organisationnelle</h2>
+        <p data-fr="Pendant 25 ans, j’ai conçu des systèmes complexes chez Pininfarina, Orange, Dassault Systèmes et Philips. Des interfaces automobiles aux plateformes digitales, mon métier a toujours été le même : rendre l’invisible lisible et l’innovant adoptable." data-en="For 25 years, I designed complex systems at Pininfarina, Orange, Dassault Systèmes, and Philips. From automotive interfaces to digital platforms, my job has always been the same: making the invisible readable and innovation adoptable.">Pendant 25 ans, j’ai conçu des systèmes complexes chez Pininfarina, Orange, Dassault Systèmes et Philips. Des interfaces automobiles aux plateformes digitales, mon métier a toujours été le même : rendre l’invisible lisible et l’innovant adoptable.</p>
+        <p data-fr="Aujourd’hui, cette discipline s’applique à la transformation agentique. Les organisations qui réussiront avec l’IA ne sont pas celles qui ont les meilleurs modèles : ce sont celles qui ont capté leur propre matière." data-en="Today, that discipline applies to agentic transformation. The organizations that succeed with AI won’t have the best models. They’ll be the ones that have captured their own material.">Aujourd’hui, cette discipline s’applique à la transformation agentique. Les organisations qui réussiront avec l’IA ne sont pas celles qui ont les meilleurs modèles : ce sont celles qui ont capté leur propre matière.</p>
+        <div class="brand-row">
+          <span class="brand-chip">Pininfarina</span>
+          <span class="brand-chip">Orange</span>
+          <span class="brand-chip">Dassault Systèmes</span>
+          <span class="brand-chip">Philips</span>
+          <span class="brand-chip">L2 Concept</span>
+          <a class="li-bronze" href="https://www.linkedin.com/in/davcarvalho" target="_blank" rel="noopener" aria-label="David Carvalho sur LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><defs><linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3A867"/><stop offset=".5" stop-color="#B07034"/><stop offset="1" stop-color="#7C4A22"/></linearGradient></defs><path fill="url(#bronze)" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item"><div class="tl-year">2000 – 2008</div><div class="tl-role">Senior Designer</div><div class="tl-co">Philips Design</div></div>
+      <div class="tl-item"><div class="tl-year">2008 – 2014</div><div class="tl-role" data-fr="Directeur Design Studio" data-en="Design Studio Director">Directeur Design Studio</div><div class="tl-co">Dassault Systèmes</div></div>
+      <div class="tl-item"><div class="tl-year">2014 – 2018</div><div class="tl-role" data-fr="Directeur Vision & Design" data-en="Vision & Design Director">Directeur Vision & Design</div><div class="tl-co">Orange Group</div></div>
+      <div class="tl-item"><div class="tl-year">2018 – 2024</div><div class="tl-role">SVP Experience Design</div><div class="tl-co">Pininfarina</div></div>
+      <div class="tl-item tl-now"><div class="tl-year" data-fr="Aujourd’hui" data-en="Present">Aujourd’hui</div><div class="tl-role" data-fr="Organisation cognitive, en tranches livrées" data-en="Cognitive organization, in delivered stages">Organisation cognitive, en tranches livrées</div><div class="tl-co">AgentShift</div></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- SITE:RECHERCHE:DEBUT -->
+<section class="recherche" id="recherche">
+  <div class="container">
+    <div class="section-tag" data-fr="Recherche action agentique" data-en="Agentic action research">Recherche action agentique</div>
+    <h2 class="section-title reveal" data-fr="Trois projets où je mets l’agentique à l’épreuve" data-en="Three projects where I put agentic AI to the test">Trois projets où je mets l’agentique à l’épreuve</h2>
+    <p class="section-desc reveal" data-fr="Je teste sur mes propres projets ce que je propose à mes clients. Chaque carte se retourne : ce que fait l’outil, ce que l’entreprise y gagne, où en est le projet." data-en="I test on my own projects what I offer my clients. Each card flips over: what the tool does, what the business gains, where the project stands.">Je teste sur mes propres projets ce que je propose à mes clients. Chaque carte se retourne : ce que fait l’outil, ce que l’entreprise y gagne, où en est le projet.</p>
+    <div class="rc-grille">
+      <article class="rc-carte reveal" id="rc-marcel">
+        <div class="rc-interieur">
+          <div class="rc-face rc-recto">
+            <img src="recherche-marcel.jpg" alt="Atelier de carrosserie, véhicules en cours de réparation" data-alt-en="Body shop, vehicles being repaired" width="800" height="500" loading="lazy">
+            <div class="rc-titres">
+              <div class="rc-nom">Marcel</div>
+              <h3 class="rc-titre" data-fr="Le copilote d’atelier, en messagerie" data-en="The workshop copilot, in messaging">Le copilote d’atelier, en messagerie</h3>
+            </div>
+            <button class="rc-retourner" type="button" aria-expanded="false" aria-controls="rc-marcel-verso" data-fr="Découvrir le projet →" data-en="Discover the project →">Découvrir le projet →</button>
+          </div>
+          <div class="rc-face rc-verso" id="rc-marcel-verso" aria-hidden="true">
+            <div class="rc-nom">Marcel</div>
+            <p class="rc-texte" data-fr="Le peintre photographie, Marcel fait le reste : il reconnaît le véhicule, range chaque photo dans le fil du chantier et impute les coûts. Une conversation, pas un logiciel à apprendre." data-en="The painter takes a photo, Marcel does the rest: it recognises the vehicle, files each photo in the job thread and allocates costs. A conversation, not software to learn.">Le peintre photographie, Marcel fait le reste : il reconnaît le véhicule, range chaque photo dans le fil du chantier et impute les coûts. Une conversation, pas un logiciel à apprendre.</p>
+            <div class="rc-etiquette" data-fr="Pour l’entreprise" data-en="For the business">Pour l’entreprise</div>
+            <p class="rc-valeur" data-fr="Le dirigeant voit, véhicule par véhicule, ce qui produit de la marge et ce qui en consomme. Ses clients reçoivent un dossier photo de leur véhicule." data-en="The owner sees, vehicle by vehicle, what makes a margin and what eats it. Customers get a photo file of their vehicle.">Le dirigeant voit, véhicule par véhicule, ce qui produit de la marge et ce qui en consomme. Ses clients reçoivent un dossier photo de leur véhicule.</p>
+            <p class="rc-etat" data-fr="Essai en atelier depuis le 14 septembre 2026 (observé)." data-en="Workshop trial since 14 September 2026 (observed).">Essai en atelier depuis le 14 septembre 2026 (observé).</p>
+            <div class="rc-pied">
+              <a class="rc-lien" href="https://pitlane-three.vercel.app" target="_blank" rel="noopener" data-fr="Voir le site de Marcel →" data-en="See Marcel’s site →">Voir le site de Marcel →</a>
+              <button class="rc-revenir" type="button" data-fr="← Retour" data-en="← Back">← Retour</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="rc-carte reveal" id="rc-woodmaker">
+        <div class="rc-interieur">
+          <div class="rc-face rc-recto">
+            <img src="recherche-woodmaker.jpg" alt="Cuisine sur mesure bleue conçue avec Wood Maker" data-alt-en="Blue custom kitchen designed with Wood Maker" width="800" height="500" loading="lazy">
+            <div class="rc-titres">
+              <div class="rc-nom">Wood Maker</div>
+              <h3 class="rc-titre" data-fr="Du dessin à la fabrication, en passant par la vente" data-en="From drawing to manufacturing, by way of the sale">Du dessin à la fabrication, en passant par la vente</h3>
+            </div>
+            <button class="rc-retourner" type="button" aria-expanded="false" aria-controls="rc-woodmaker-verso" data-fr="Découvrir le projet →" data-en="Discover the project →">Découvrir le projet →</button>
+          </div>
+          <div class="rc-face rc-verso" id="rc-woodmaker-verso" aria-hidden="true">
+            <div class="rc-nom">Wood Maker</div>
+            <p class="rc-texte" data-fr="Cuisine, dressing, bibliothèque : un seul modèle tient le projet de bout en bout. Le relevé, la conception, le devis, le débit et les fichiers d’usinage en sortent sans ressaisie." data-en="Kitchens, wardrobes, bookcases: one model carries the project end to end. Survey, design, quote, cutting list and machining files all come from it, with no re-keying.">Cuisine, dressing, bibliothèque : un seul modèle tient le projet de bout en bout. Le relevé, la conception, le devis, le débit et les fichiers d’usinage en sortent sans ressaisie.</p>
+            <div class="rc-etiquette" data-fr="Pour l’entreprise" data-en="For the business">Pour l’entreprise</div>
+            <p class="rc-valeur" data-fr="Le client reçoit un devis illustré, l’atelier ses plans, la machine ses fichiers. Ce qui a été vendu est ce qui est fabriqué." data-en="The customer gets an illustrated quote, the workshop its drawings, the machine its files. What was sold is what gets built.">Le client reçoit un devis illustré, l’atelier ses plans, la machine ses fichiers. Ce qui a été vendu est ce qui est fabriqué.</p>
+            <p class="rc-etat" data-fr="Prototype logiciel avancé, utilisé par une seule personne (relevé). Site en cours." data-en="Advanced software prototype, used by a single person (measured). Website in progress.">Prototype logiciel avancé, utilisé par une seule personne (relevé). Site en cours.</p>
+            <div class="rc-pied">
+              <span class="rc-lien rc-lien-attente" data-fr="Site en préparation" data-en="Website in preparation">Site en préparation</span>
+              <button class="rc-revenir" type="button" data-fr="← Retour" data-en="← Back">← Retour</button>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="rc-carte reveal" id="rc-half">
+        <div class="rc-interieur">
+          <div class="rc-face rc-recto">
+            <img src="recherche-half.jpg" alt="Plateforme mobile HALF chargée, aux côtés d’une randonneuse" data-alt-en="Loaded HALF mobile platform walking beside a hiker" width="800" height="500" loading="lazy">
+            <div class="rc-titres">
+              <div class="rc-nom">HALF</div>
+              <h3 class="rc-titre" data-fr="L’intelligence coopérative sur le terrain" data-en="Cooperative intelligence in the field">L’intelligence coopérative sur le terrain</h3>
+            </div>
+            <button class="rc-retourner" type="button" aria-expanded="false" aria-controls="rc-half-verso" data-fr="Découvrir le projet →" data-en="Discover the project →">Découvrir le projet →</button>
+          </div>
+          <div class="rc-face rc-verso" id="rc-half-verso" aria-hidden="true">
+            <div class="rc-nom">HALF</div>
+            <p class="rc-texte" data-fr="Une base mobile électrique et open source, pilotée sous ROS2, qui se décline en variantes métiers. Les unités travaillent avec les équipes et entre elles, en essaim." data-en="An open-source electric mobile base, running on ROS2, that comes in trade-specific variants. Units work with crews and with each other, as a swarm.">Une base mobile électrique et open source, pilotée sous ROS2, qui se décline en variantes métiers. Les unités travaillent avec les équipes et entre elles, en essaim.</p>
+            <div class="rc-etiquette" data-fr="Pour l’entreprise" data-en="For the business">Pour l’entreprise</div>
+            <p class="rc-valeur" data-fr="Une même plateforme sert plusieurs métiers. Avant d’acheter, vous la faites rouler dans un simulateur sur votre propre site." data-en="One platform serves several trades. Before buying, you run it in a simulator on your own site.">Une même plateforme sert plusieurs métiers. Avant d’acheter, vous la faites rouler dans un simulateur sur votre propre site.</p>
+            <p class="rc-etat" data-fr="Deux prototypes au niveau TRL 7 (déclaré). Démonstration en essaim de trois unités en préparation." data-en="Two prototypes at TRL 7 (declared). A three-unit swarm demonstration is being prepared.">Deux prototypes au niveau TRL 7 (déclaré). Démonstration en essaim de trois unités en préparation.</p>
+            <div class="rc-pied">
+              <a class="rc-lien" href="https://www.halfplatform.com" target="_blank" rel="noopener" data-fr="Voir le site de HALF →" data-en="See the HALF site →">Voir le site de HALF →</a>
+              <button class="rc-revenir" type="button" data-fr="← Retour" data-en="← Back">← Retour</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- SITE:RECHERCHE:FIN -->
+
+<!-- QUESTIONS -->
+<section class="testimonials-section" id="testimonials">
+  <div class="container">
+    <div class="section-tag" data-fr="Questions" data-en="Questions">Questions</div>
+    <h2 class="section-title reveal" data-fr="Les questions que vous vous posez" data-en="The questions you are asking">Les questions que vous vous posez</h2>
+    <p class="section-desc reveal" data-fr="Ces questions reviennent dans presque tous mes échanges. Voici comment je les aborde." data-en="These come up in almost every conversation I have. Here is how I approach them.">Ces questions reviennent dans presque tous mes échanges. Voici comment je les aborde.</p>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-quote" data-fr="Mon chef d’atelier part à la retraite dans deux ans. Trente ans de tour de main : comment est-ce qu’on garde ça vivant ?" data-en="My workshop manager retires in two years. Thirty years of craft: how do we keep that alive?">Mon chef d’atelier part à la retraite dans deux ans. Trente ans de tour de main : comment est-ce qu’on garde ça vivant ?</div>
+        <div class="test-author"><div class="test-av">?</div><div><div class="test-name" data-fr="Atelier de fabrication" data-en="Manufacturing workshop">Atelier de fabrication</div><div class="test-role" data-fr="12 personnes" data-en="12 people">12 personnes</div></div></div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-quote" data-fr="Ce que mes équipes savent n’est écrit nulle part. Est-ce que ça peut devenir une vraie ressource ?" data-en="What my teams know isn’t written down anywhere. Can that become a real asset?">Ce que mes équipes savent n’est écrit nulle part. Est-ce que ça peut devenir une vraie ressource ?</div>
+        <div class="test-author"><div class="test-av">?</div><div><div class="test-name" data-fr="PME de services" data-en="Service SMB">PME de services</div><div class="test-role" data-fr="40 personnes" data-en="40 people">40 personnes</div></div></div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-quote" data-fr="Mes équipes passent leurs journées sur des tâches qui les épuisent. Est-ce qu’on peut leur rendre le goût du métier ?" data-en="My teams spend their days on draining tasks. Can we give them back the joy of their work?">Mes équipes passent leurs journées sur des tâches qui les épuisent. Est-ce qu’on peut leur rendre le goût du métier ?</div>
+        <div class="test-author"><div class="test-av">?</div><div><div class="test-name" data-fr="PME industrielle" data-en="Industrial SMB">PME industrielle</div><div class="test-role" data-fr="80 personnes" data-en="80 people">80 personnes</div></div></div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-quote" data-fr="On est six. Est-ce qu’on peut vraiment s’y mettre sans DSI ni budget de grand groupe ?" data-en="There are six of us. Can we really get started without an IT department or a big budget?">On est six. Est-ce qu’on peut vraiment s’y mettre sans DSI ni budget de grand groupe ?</div>
+        <div class="test-author"><div class="test-av">?</div><div><div class="test-name" data-fr="TPE" data-en="Small business">TPE</div><div class="test-role" data-fr="6 personnes" data-en="6 people">6 personnes</div></div></div>
+      </div>
+    </div>
+    <div class="test-closing reveal" data-fr="Chaque départ en retraite, chaque réorganisation emporte un savoir que personne n’a pu capter. Des années d’expérience, des gestes, des intuitions, une matière précieuse qui disparaît sans avoir jamais été écrite. Ce savoir ne se trouve dans aucun modèle public. C’est ce qui le rend précieux.<br><br>Une organisation cognitive, c’est un dispositif plus sensible, au plus près des humains : capter ce savoir tant qu’il est là, libérer les équipes de ce qui les use, et leur rendre le plaisir de leur métier.<br><br>Beaucoup d’activités vont naître dans les prochaines années. Celles qui auront préparé leur matière partiront avec une longueur d’avance. Je travaille cette question depuis plusieurs années, et j’ouvre quelques accompagnements à des dirigeants curieux d’explorer ce terrain." data-en="Every retirement, every reorganisation carries away knowledge no one was able to capture. Years of experience, instincts, know-how, precious material that vanishes without ever having been written down. That knowledge is in no public model. That is what makes it valuable.<br><br>A cognitive organisation is a more sensitive setup, closer to people: capturing that knowledge while it is still here, freeing teams from what wears them down, and giving them back the pleasure of their craft.<br><br>Many new ventures will emerge in the coming years. Those who have prepared their material will start with a head start. I have been working on this question for several years, and I am opening a few engagements to leaders curious to explore this ground.">Chaque départ en retraite, chaque réorganisation emporte un savoir que personne n’a pu capter. Des années d’expérience, des gestes, des intuitions, une matière précieuse qui disparaît sans avoir jamais été écrite. Ce savoir ne se trouve dans aucun modèle public. C’est ce qui le rend précieux.<br><br>Une organisation cognitive, c’est un dispositif plus sensible, au plus près des humains : capter ce savoir tant qu’il est là, libérer les équipes de ce qui les use, et leur rendre le plaisir de leur métier.<br><br>Beaucoup d’activités vont naître dans les prochaines années. Celles qui auront préparé leur matière partiront avec une longueur d’avance. Je travaille cette question depuis plusieurs années, et j’ouvre quelques accompagnements à des dirigeants curieux d’explorer ce terrain.</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-info reveal">
+        <div class="section-tag" data-fr="Parlons-en" data-en="Let’s talk">Parlons-en</div>
+        <h2 class="section-title" data-fr="Partir d’un de vos documents" data-en="Start from one of your documents">Partir d’un de vos documents</h2>
+        <p data-fr="45 minutes. Envoyez un devis, un plan ou une fiche avant l’appel, je vous dis ce que votre matière vaut. Le compte rendu vous reste." data-en="45 minutes. Send a quote, a drawing or a spec sheet before the call, and I’ll tell you what your material is worth. You keep the written summary.">45 minutes. Envoyez un devis, un plan ou une fiche avant l’appel, je vous dis ce que votre matière vaut. Le compte rendu vous reste.</p>
+        <div class="c-row"><span data-fr="Turin, Italie · Antibes, France" data-en="Turin, Italy · Antibes, France">Turin, Italie · Antibes, France</span></div>
+        <div class="c-row"><span data-fr="À distance : toute l’Europe" data-en="Remote: all across Europe">À distance : toute l’Europe</span></div>
+        <div class="c-row"><span>contact@agentshift.pro</span></div>
+        <a href="https://www.linkedin.com/in/davcarvalho/" target="_blank" class="btn-ghost" style="margin-top:1.25rem;" data-fr="LinkedIn →" data-en="LinkedIn →">LinkedIn →</a>
+      </div>
+      <div class="cal-box reveal">
+        <div class="booking-widget" id="bookingWidget">
+          <div class="booking-header">
+            <h3 data-fr="Diagnostic Agentique" data-en="AI Diagnostic">Diagnostic Agentique</h3>
+            <p data-fr="Choisissez un créneau pour votre premier appel avec David Carvalho." data-en="Pick a slot for your first call with David Carvalho.">Choisissez un créneau pour votre premier appel avec David Carvalho.</p>
+            <span class="booking-duration">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              45 min
+            </span>
+          </div>
+          <div class="booking-steps">
+            <div class="booking-step active" id="step1"></div>
+            <div class="booking-step" id="step2"></div>
+            <div class="booking-step" id="step3"></div>
+          </div>
+          <div class="booking-body" id="bookingBody">
+            <div class="booking-loading">
+              <div class="booking-spinner"></div>
+              <span data-fr="Chargement des disponibilités..." data-en="Loading availability...">Chargement des disponibilités...</span>
+            </div>
+          </div>
+          <div class="booking-actions" id="bookingActions" style="display:none;">
+            <button class="booking-btn booking-btn-ghost" id="btnBack" style="display:none;" data-fr="Retour" data-en="Back">Retour</button>
+            <button class="booking-btn booking-btn-gold" id="btnNext" disabled data-fr="Continuer" data-en="Continue">Continuer</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 AgentShift · David Carvalho · <a href="mailto:contact@agentshift.pro">contact@agentshift.pro</a></p>
+</footer>
+
+<script>
+  // Language toggle with HTML support
+  let currentLang = 'fr';
+  function toggleLang() {
+    currentLang = currentLang === 'fr' ? 'en' : 'fr';
+    document.getElementById('langToggle').textContent = currentLang === 'fr' ? 'EN' : 'FR';
+    document.documentElement.lang = currentLang;
+    document.querySelectorAll('[data-fr][data-en]').forEach(el => {
+      const val = el.getAttribute('data-' + currentLang);
+      if (val.includes('<')) { el.innerHTML = val; } else { el.textContent = val; }
+    });
+  }
+
+  // Mobile menu
+  function toggleMenu() {
+    const nav = document.getElementById('navLinks');
+    const btn = document.getElementById('menuToggle');
+    nav.classList.toggle('open');
+    btn.innerHTML = nav.classList.contains('open') ? '&#10005;' : '&#9776;';
+  }
+
+  // Nav background on scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 70);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: '0px 0px -20px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+      document.getElementById('menuToggle').innerHTML = '&#9776;';
+    });
+  });
+
+  // ============ BOOKING WIDGET ============
+  (function() {
+    'use strict';
+
+    // IMPORTANT: Remplace par l'URL de ton Google Apps Script déployé
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw4nKun5pMdGDx8A78H8XkYuc7TGUX9njBnRgO-PUEWfvbwQJ_ny9jpUORwP2ZY4Q5Ebw/exec';
+
+    const LABELS = {
+      fr: {
+        loading: 'Chargement des disponibilités...',
+        noSlots: 'Aucun créneau disponible pour cette date.',
+        noDays: 'Aucune disponibilité dans les prochains jours. Contactez-nous directement.',
+        continue: 'Continuer', back: 'Retour', confirm: 'Confirmer',
+        sending: 'Réservation...',
+        name: 'Votre nom', email: 'Email', company: 'Entreprise', size: 'Effectif', choose: 'Choisir',
+        message: 'Un mot sur votre besoin (optionnel)',
+        namePh: 'Prénom Nom', emailPh: 'vous@entreprise.com',
+        companyPh: 'Nom de votre entreprise',
+        messagePh: 'Décrivez brièvement votre contexte...',
+        sizeOptions: ['1-5','6-20','21-50','51-100','100+'],
+        confirmTitle: 'C\u2019est confirmé !',
+        confirmText: 'Vous allez recevoir une invitation Google Calendar à l\u2019adresse indiquée. À très bientôt\u00a0!',
+        errorTitle: 'Impossible de charger les disponibilités',
+        errorRetry: 'Réessayer',
+        errorBook: 'Erreur lors de la réservation. Veuillez réessayer.',
+        recapAt: 'à'
+      },
+      en: {
+        loading: 'Loading availability...',
+        noSlots: 'No slots available for this date.',
+        noDays: 'No availability in the coming days. Contact us directly.',
+        continue: 'Continue', back: 'Back', confirm: 'Confirm',
+        sending: 'Booking...',
+        name: 'Your name', email: 'Email', company: 'Company', size: 'Team size', choose: 'Select',
+        message: 'Tell us about your needs (optional)',
+        namePh: 'First Last', emailPh: 'you@company.com',
+        companyPh: 'Company name',
+        messagePh: 'Briefly describe your context...',
+        sizeOptions: ['1-5','6-20','21-50','51-100','100+'],
+        confirmTitle: 'You\u2019re all set!',
+        confirmText: 'A Google Calendar invite has been sent to your email. See you soon!',
+        errorTitle: 'Could not load availability',
+        errorRetry: 'Retry',
+        errorBook: 'Booking failed. Please try again.',
+        recapAt: 'at'
+      }
+    };
+
+    let lang = currentLang || 'fr';
+    let slotsData = [];
+    let selectedDateIdx = null;
+    let selectedSlot = null;
+    let step = 1;
+
+    const L = () => LABELS[lang];
+
+    // ---- Fuseau du visiteur ----
+    // Les créneaux arrivent en heure universelle (start, end). On les regroupe
+    // et on les affiche dans le fuseau de la ville choisie ; le serveur garde
+    // ses horaires (heure de Nice) et vérifie le créneau à la réservation.
+    const TZ_NICE = 'Europe/Paris';
+    const TZ_HEURE_MIN = 7, TZ_HEURE_MAX = 21;   // plage décente chez le visiteur
+    const TZ_LABELS = {
+      fr: {
+        city: 'Votre ville la plus proche',
+        same: 'Même heure qu’à Nice, où je suis.',
+        shown: 'Heures affichées pour {v}. Je suis à Nice.',
+        atNice: 'À Nice : ',
+        none: 'Aucun créneau entre 7 h et 21 h à votre heure dans les quatre prochaines semaines. Écrivez-moi à contact@agentshift.pro.'
+      },
+      en: {
+        city: 'Your nearest city',
+        same: 'Same time as Nice, where I am based.',
+        shown: 'Times shown for {v}. I am based in Nice.',
+        atNice: 'In Nice: ',
+        none: 'No slot between 7am and 9pm your time in the next four weeks. Write to me at contact@agentshift.pro.'
+      }
+    };
+    const TZ_VILLES = [
+      ['Nice', 'Nice', 'Europe/Paris'],
+      ['Paris', 'Paris', 'Europe/Paris'],
+      ['Monaco', 'Monaco', 'Europe/Monaco'],
+      ['Turin', 'Turin', 'Europe/Rome'],
+      ['Milan', 'Milan', 'Europe/Rome'],
+      ['Rome', 'Rome', 'Europe/Rome'],
+      ['Genève', 'Geneva', 'Europe/Zurich'],
+      ['Zurich', 'Zurich', 'Europe/Zurich'],
+      ['Bruxelles', 'Brussels', 'Europe/Brussels'],
+      ['Luxembourg', 'Luxembourg', 'Europe/Luxembourg'],
+      ['Amsterdam', 'Amsterdam', 'Europe/Amsterdam'],
+      ['Berlin', 'Berlin', 'Europe/Berlin'],
+      ['Munich', 'Munich', 'Europe/Berlin'],
+      ['Vienne', 'Vienna', 'Europe/Vienna'],
+      ['Madrid', 'Madrid', 'Europe/Madrid'],
+      ['Barcelone', 'Barcelona', 'Europe/Madrid'],
+      ['Lisbonne', 'Lisbon', 'Europe/Lisbon'],
+      ['Londres', 'London', 'Europe/London'],
+      ['Dublin', 'Dublin', 'Europe/Dublin'],
+      ['Copenhague', 'Copenhagen', 'Europe/Copenhagen'],
+      ['Stockholm', 'Stockholm', 'Europe/Stockholm'],
+      ['Oslo', 'Oslo', 'Europe/Oslo'],
+      ['Varsovie', 'Warsaw', 'Europe/Warsaw'],
+      ['Prague', 'Prague', 'Europe/Prague'],
+      ['Helsinki', 'Helsinki', 'Europe/Helsinki'],
+      ['Athènes', 'Athens', 'Europe/Athens'],
+      ['Bucarest', 'Bucharest', 'Europe/Bucharest'],
+      ['Istanbul', 'Istanbul', 'Europe/Istanbul'],
+      ['Casablanca', 'Casablanca', 'Africa/Casablanca'],
+      ['Alger', 'Algiers', 'Africa/Algiers'],
+      ['Tunis', 'Tunis', 'Africa/Tunis'],
+      ['Dakar', 'Dakar', 'Africa/Dakar'],
+      ['Abidjan', 'Abidjan', 'Africa/Abidjan'],
+      ['Le Caire', 'Cairo', 'Africa/Cairo'],
+      ['Johannesburg', 'Johannesburg', 'Africa/Johannesburg'],
+      ['Dubaï', 'Dubai', 'Asia/Dubai'],
+      ['Riyad', 'Riyadh', 'Asia/Riyadh'],
+      ['Mumbai', 'Mumbai', 'Asia/Kolkata'],
+      ['Singapour', 'Singapore', 'Asia/Singapore'],
+      ['Hong Kong', 'Hong Kong', 'Asia/Hong_Kong'],
+      ['Shanghai', 'Shanghai', 'Asia/Shanghai'],
+      ['Tokyo', 'Tokyo', 'Asia/Tokyo'],
+      ['Sydney', 'Sydney', 'Australia/Sydney'],
+      ['Montréal', 'Montreal', 'America/Toronto'],
+      ['Toronto', 'Toronto', 'America/Toronto'],
+      ['New York', 'New York', 'America/New_York'],
+      ['Chicago', 'Chicago', 'America/Chicago'],
+      ['Mexico', 'Mexico City', 'America/Mexico_City'],
+      ['Los Angeles', 'Los Angeles', 'America/Los_Angeles'],
+      ['São Paulo', 'São Paulo', 'America/Sao_Paulo']
+    ];
+    const TL = () => TZ_LABELS[lang];
+    const loc = () => (lang === 'fr' ? 'fr-FR' : 'en-US');
+
+    function tzValide(tz) {
+      try { new Intl.DateTimeFormat('en-US', { timeZone: tz }); return true; } catch (e) { return false; }
+    }
+    // Décalage en minutes d'un fuseau par rapport à l'heure universelle, à une date donnée.
+    function tzDecalage(tz, date) {
+      var p = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23',
+        year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+        .formatToParts(date).forEach(function(x) { p[x.type] = x.value; });
+      return (Date.UTC(+p.year, p.month - 1, +p.day, +p.hour, +p.minute) - Math.floor(date.getTime() / 60000) * 60000) / 60000;
+    }
+    function tzParts(date, tz) {
+      var p = {};
+      new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23',
+        year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+        .formatToParts(date).forEach(function(x) { p[x.type] = x.value; });
+      return { jour: p.year + '-' + p.month + '-' + p.day, minutes: (+p.hour) * 60 + (+p.minute) };
+    }
+    function tzHeure(date, tz) {
+      return date.toLocaleTimeString(loc(), { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    }
+    function tzPlage(s, tz) {
+      return tzHeure(new Date(s.start), tz) + ' – ' + tzHeure(new Date(s.end), tz);
+    }
+    function tzDate(date, tz, opts) {
+      return date.toLocaleDateString(loc(), Object.assign({ timeZone: tz }, opts)).replace('.', '');
+    }
+
+    // Ville de départ : choix mémorisé, sinon fuseau du navigateur, sinon Nice.
+    function tzVilleDepart() {
+      try {
+        var m = localStorage.getItem('agentshift_ville');
+        var memo = TZ_VILLES.findIndex(function(v) { return v[0] === m; });
+        if (memo >= 0) return memo;
+      } catch (e) {}
+      var nav = '';
+      try { nav = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      if (!nav || !tzValide(nav)) return 0;
+      var exact = TZ_VILLES.findIndex(function(v) { return v[2] === nav; });
+      if (exact >= 0) return exact;
+      // Fuseau absent de la liste : ville du même continent et du même décalage,
+      // sinon n'importe quelle ville du même décalage, sinon le fuseau lui-même.
+      var maintenant = new Date(), dec = tzDecalage(nav, maintenant), cont = nav.split('/')[0];
+      var meme = TZ_VILLES.map(function(v, i) { return i; })
+        .filter(function(i) { return tzDecalage(TZ_VILLES[i][2], maintenant) === dec; });
+      var proche = meme.find(function(i) { return TZ_VILLES[i][2].split('/')[0] === cont; });
+      if (proche !== undefined) return proche;
+      if (meme.length) return meme[0];
+      var nom = nav.split('/').pop().replace(/_/g, ' ');
+      TZ_VILLES.push([nom, nom, nav]);
+      return TZ_VILLES.length - 1;
+    }
+    let villeIdx = tzVilleDepart();
+    const tzCourant = () => TZ_VILLES[villeIdx][2];
+
+    // Créneaux regroupés par jour du visiteur, nuit du visiteur retirée.
+    function vueCreneaux() {
+      var tz = tzCourant(), jours = [], parJour = {};
+      slotsData.forEach(function(d) {
+        d.slots.forEach(function(s) {
+          var a = tzParts(new Date(s.start), tz), b = tzParts(new Date(s.end), tz);
+          if (a.minutes < TZ_HEURE_MIN * 60 || b.jour !== a.jour || b.minutes > TZ_HEURE_MAX * 60) return;
+          if (!parJour[a.jour]) { parJour[a.jour] = []; jours.push(a.jour); }
+          parJour[a.jour].push({ start: s.start, end: s.end, display: tzPlage(s, tz) });
+        });
+      });
+      jours.sort();
+      return jours.map(function(j) { return { jour: j, slots: parJour[j] }; });
+    }
+
+    function memeHeureQueNice(date) {
+      return tzDecalage(tzCourant(), date) === tzDecalage(TZ_NICE, date);
+    }
+
+    function champVilleHTML() {
+      var options = TZ_VILLES.map(function(v, i) {
+        return '<option value="' + i + '"' + (i === villeIdx ? ' selected' : '') + '>' + (lang === 'fr' ? v[0] : v[1]) + '</option>';
+      }).join('');
+      var nom = TZ_VILLES[villeIdx][lang === 'fr' ? 0 : 1];
+      var note = memeHeureQueNice(new Date()) ? TL().same : TL().shown.replace('{v}', nom);
+      return '<div class="booking-field booking-tz"><label for="bkVille">' + TL().city + '</label>' +
+        '<select id="bkVille" autocomplete="off">' + options + '</select>' +
+        '<span class="booking-tz-note">' + note + '</span></div>';
+    }
+
+    function brancherChampVille() {
+      var sel = document.getElementById('bkVille');
+      if (!sel) return;
+      sel.addEventListener('change', function() {
+        villeIdx = +sel.value;
+        try { localStorage.setItem('agentshift_ville', TZ_VILLES[villeIdx][0]); } catch (e) {}
+        selectedDateIdx = 0;
+        renderStep1();
+      });
+    }
+
+    // Date et heure du créneau à l'heure du visiteur, plus l'heure de Nice si elle diffère.
+    function resumeCreneau(s) {
+      var d = new Date(s.start), tz = tzCourant();
+      var html = '<strong>' + tzDate(d, tz, { weekday: 'long', day: 'numeric', month: 'long' }) + '</strong> ' +
+        L().recapAt + ' <strong>' + tzPlage(s, tz) + '</strong>';
+      if (!memeHeureQueNice(d)) {
+        html += '<span class="booking-tz-nice">' + TL().atNice +
+          tzDate(d, TZ_NICE, { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + tzPlage(s, TZ_NICE) + '</span>';
+      }
+      return html;
+    }
+    const body = document.getElementById('bookingBody');
+    const actions = document.getElementById('bookingActions');
+    const btnNext = document.getElementById('btnNext');
+    const btnBack = document.getElementById('btnBack');
+    const steps = [document.getElementById('step1'), document.getElementById('step2'), document.getElementById('step3')];
+
+    async function fetchSlots() {
+      const res = await fetch(APPS_SCRIPT_URL + '?action=slots&origin=' + encodeURIComponent(window.location.origin));
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error);
+      return data.slots;
+    }
+
+    async function submitBooking(bd) {
+      const params = new URLSearchParams({
+        action: 'book',
+        origin: window.location.origin,
+        start: bd.start,
+        name: bd.name,
+        email: bd.email,
+        company: bd.company || '',
+        size: bd.size || '',
+        message: bd.message || ''
+      });
+      const res = await fetch(APPS_SCRIPT_URL + '?' + params.toString());
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error);
+      return data;
+    }
+
+    function updateSteps() {
+      steps.forEach((s,i) => {
+        s.className = 'booking-step';
+        if (i+1 < step) s.classList.add('done');
+        if (i+1 === step) s.classList.add('active');
+      });
+    }
+
+    function renderLoading() {
+      body.innerHTML = '<div class="booking-loading"><div class="booking-spinner"></div><span>' + L().loading + '</span></div>';
+      actions.style.display = 'none';
+    }
+
+    function renderError(msg) {
+      body.innerHTML = '<div class="booking-error"><p>' + (msg || L().errorTitle) + '</p><button class="booking-btn booking-btn-gold" onclick="window._bookingInit()">' + L().errorRetry + '</button></div>';
+      actions.style.display = 'none';
+    }
+
+    function renderStep1() {
+      step = 1; updateSteps(); selectedSlot = null;
+      if (!slotsData.length) {
+        body.innerHTML = '<div class="booking-no-slots">' + L().noDays + '</div>';
+        actions.style.display = 'none'; return;
+      }
+      var vue = vueCreneaux();
+      if (!vue.length) {
+        body.innerHTML = champVilleHTML() + '<div class="booking-no-slots">' + TL().none + '</div>';
+        brancherChampVille();
+        actions.style.display = 'none'; return;
+      }
+      if (selectedDateIdx === null || selectedDateIdx >= vue.length) selectedDateIdx = 0;
+      var tz = tzCourant();
+
+      var datesHTML = vue.map(function(d, i) {
+        var date = new Date(d.slots[0].start);
+        var sel = i === selectedDateIdx ? 'selected' : '';
+        return '<button class="booking-date-btn ' + sel + '" data-idx="' + i + '">' +
+          '<span class="weekday">' + tzDate(date, tz, {weekday:'short'}) + '</span>' +
+          '<span class="day">' + tzDate(date, tz, {day:'numeric'}) + '</span>' +
+          '<span class="month">' + tzDate(date, tz, {month:'short'}) + '</span></button>';
+      }).join('');
+
+      var daySlots = vue[selectedDateIdx].slots;
+      var timesHTML = daySlots.length > 0
+        ? daySlots.map(function(s) {
+            return '<button class="booking-time-btn" data-start="' + s.start + '">' + s.display + '</button>';
+          }).join('')
+        : '<div class="booking-no-slots">' + L().noSlots + '</div>';
+
+      body.innerHTML = champVilleHTML() + '<div class="booking-dates">' + datesHTML + '</div><div class="booking-times">' + timesHTML + '</div>';
+      brancherChampVille();
+
+      body.querySelectorAll('.booking-date-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          selectedDateIdx = parseInt(btn.dataset.idx); renderStep1();
+        });
+      });
+      body.querySelectorAll('.booking-time-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          body.querySelectorAll('.booking-time-btn').forEach(function(b) { b.classList.remove('selected'); });
+          btn.classList.add('selected');
+          selectedSlot = daySlots.find(function(s) { return s.start === btn.dataset.start; });
+          btnNext.disabled = false;
+        });
+      });
+
+      actions.style.display = 'flex';
+      btnBack.style.display = 'none';
+      btnNext.textContent = L().continue;
+      btnNext.disabled = true;
+    }
+
+    function renderStep2() {
+      step = 2; updateSteps();
+      body.innerHTML =
+        '<div class="booking-recap">' +
+          '<span class="booking-recap-text">' + resumeCreneau(selectedSlot) + '</span>' +
+        '</div>' +
+        '<form class="booking-form" id="bookingForm" autocomplete="on">' +
+          '<div class="booking-row">' +
+            '<div class="booking-field"><label>' + L().name + ' *</label><input type="text" id="bkName" required placeholder="' + L().namePh + '" autocomplete="name"></div>' +
+            '<div class="booking-field"><label>' + L().email + ' *</label><input type="email" id="bkEmail" required placeholder="' + L().emailPh + '" autocomplete="email"></div>' +
+          '</div>' +
+          '<div class="booking-row">' +
+            '<div class="booking-field"><label>' + L().company + '</label><input type="text" id="bkCompany" placeholder="' + L().companyPh + '" autocomplete="organization"></div>' +
+            '<div class="booking-field"><label>' + L().size + '</label><select id="bkSize"><option value="">' + L().choose + '</option>' + L().sizeOptions.map(function(o) { return '<option value="' + o + '">' + o + '</option>'; }).join('') + '</select></div>' +
+          '</div>' +
+          '<div class="booking-field"><label>' + L().message + '</label><textarea id="bkMessage" rows="2" placeholder="' + L().messagePh + '"></textarea></div>' +
+        '</form>';
+
+      actions.style.display = 'flex';
+      btnBack.style.display = '';
+      btnBack.textContent = L().back;
+      btnNext.textContent = L().confirm;
+      btnNext.disabled = false;
+
+      var nameInput = document.getElementById('bkName');
+      var emailInput = document.getElementById('bkEmail');
+      var checkValid = function() {
+        btnNext.disabled = !(nameInput.value.trim() && emailInput.value.trim() && emailInput.validity.valid);
+      };
+      nameInput.addEventListener('input', checkValid);
+      emailInput.addEventListener('input', checkValid);
+      checkValid();
+    }
+
+    function renderStep3(result) {
+      step = 3; updateSteps();
+      body.innerHTML =
+        '<div class="booking-confirmation">' +
+          '<div class="booking-confirmation-icon">&#10003;</div>' +
+          '<h4>' + L().confirmTitle + '</h4>' +
+          '<div class="booking-conf-details">' + resumeCreneau(selectedSlot) + '</div>' +
+          '<p>' + L().confirmText + '</p>' +
+        '</div>';
+      actions.style.display = 'none';
+    }
+
+    btnNext.addEventListener('click', async function() {
+      if (step === 1 && selectedSlot) { renderStep2(); }
+      else if (step === 2) {
+        var bd = {
+          start: selectedSlot.start,
+          name: document.getElementById('bkName').value.trim(),
+          email: document.getElementById('bkEmail').value.trim(),
+          company: document.getElementById('bkCompany').value.trim(),
+          size: document.getElementById('bkSize').value,
+          message: document.getElementById('bkMessage').value.trim()
+        };
+        btnNext.disabled = true; btnNext.textContent = L().sending;
+        try {
+          var result = await submitBooking(bd);
+          renderStep3(result);
+        } catch(e) {
+          alert(L().errorBook + '\n' + e.message);
+          btnNext.disabled = false; btnNext.textContent = L().confirm;
+        }
+      }
+    });
+
+    btnBack.addEventListener('click', function() { if (step === 2) renderStep1(); });
+
+    async function init() {
+      renderLoading();
+      try { slotsData = await fetchSlots(); renderStep1(); }
+      catch(e) { renderError(); }
+    }
+
+    window._bookingInit = init;
+    window._bookingSetLang = function(l) {
+      lang = l;
+      if (slotsData.length > 0) renderStep1(); else init();
+    };
+
+    // Hook language toggle
+    var origToggle = window.toggleLang;
+    window.toggleLang = function() { origToggle(); window._bookingSetLang(currentLang); };
+
+    init();
+  })();
+</script>
+<script>
+/* Diagnostic du configurateur : joint au champ message du formulaire de rendez-vous. */
+(function () {
+  var KEY = 'agentshift-diagnostic', diag = null;
+  try { diag = localStorage.getItem(KEY); } catch (e) {}
+  if (!diag) return;
+  function fill() {
+    var t = document.getElementById('bkMessage');
+    if (!t || t.getAttribute('data-diag')) return;
+    t.value = diag + (t.value ? '\n\n' + t.value : '');
+    t.rows = 7;
+    t.setAttribute('data-diag', '1');
+    var n = document.createElement('p');
+    n.textContent = 'Votre diagnostic du configurateur est joint à la demande. Vous pouvez le compléter.';
+    n.style.cssText = 'margin:6px 0 0;font-size:0.8rem;color:var(--gold, #C9A84C);';
+    t.parentNode.appendChild(n);
+  }
+  var b = document.getElementById('bookingBody');
+  if (b && window.MutationObserver) new MutationObserver(fill).observe(b, { childList: true, subtree: true });
+  document.addEventListener('submit', function (e) {
+    if (e.target && e.target.id === 'bookingForm') { try { localStorage.removeItem(KEY); } catch (x) {} }
+  }, true);
+  fill();
+  // Le site revient en haut au chargement : on descend au formulaire une fois la page prête.
+  if (location.hash === '#contact') {
+    window.addEventListener('load', function () {
+      setTimeout(function () { var c = document.getElementById('contact'); if (c) c.scrollIntoView({ behavior: 'smooth' }); }, 400);
+    });
+  }
+})();
+</script>
+<script>
+/* Pluie de chiffres : colonnes de 0 et 1 qui descendent en continu derrière le portrait.
+   Concentrée au centre, discrète, en pause hors écran et onglet caché, absente si l'animation est désactivée. */
+(function () {
+  var c = document.querySelector('.hero-pluie');
+  var vid = document.querySelector('video.hero-img');
+  if (vid && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { vid.removeAttribute('autoplay'); vid.pause(); }
+  if (!c || !c.getContext || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Sur téléphone, la photo est recadrée : la silhouette n'est plus à la même place, on garde la pluie de la photo seule.
+  if (window.matchMedia('(max-width: 680px)').matches) { c.style.display = 'none'; return; }
+  var x = c.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var W, H, taille, gouttes = [], visible = true, dernier = 0;
+  // 31 octobre, à la date du visiteur, et cette année jusqu’au mercredi 4 novembre inclus : pluie orange citrouille et vert phosphorescent, chauves-souris sur le bandeau jaune, à droite du titre.
+  // ?halloween dans l'adresse force la version, pour la vérifier un autre jour.
+  var jour = new Date();
+  var halloween = (jour.getMonth() === 9 && jour.getDate() === 31)
+    || (jour.getFullYear() === 2026 && jour.getMonth() === 10 && jour.getDate() <= 4)
+    || /[?&]halloween\b/.test(location.search);
+  var chauves = [];
+  function nouvelleGoutte(g, depart) {
+    // davantage de colonnes au centre, autour du portrait, et peu sur les bords (le titre reste lisible)
+    var u = (Math.random() + Math.random() + Math.random()) / 3;
+    g.x = Math.round((0.12 + u * 0.78) * W / taille) * taille;
+    g.y = depart ? Math.random() * H : -Math.random() * H * 0.4;
+    g.v = (0.35 + Math.random() * 0.75) * taille * 0.12;
+    g.n = 6 + Math.floor(Math.random() * 12);
+    g.a = 0.18 + Math.random() * 0.32;
+    g.car = []; for (var k = 0; k < g.n; k++) g.car.push(Math.random() < 0.5 ? '0' : '1');
+    g.vert = halloween && Math.random() < 0.35;
+    return g;
+  }
+  function couleur(g, tete, a) {
+    if (!halloween) return tete ? 'rgba(190, 255, 205, ' + a + ')' : 'rgba(70, 205, 115, ' + a + ')';
+    if (g.vert) return tete ? 'rgba(225, 255, 170, ' + a + ')' : 'rgba(130, 235, 60, ' + a + ')';
+    return tete ? 'rgba(255, 215, 150, ' + a + ')' : 'rgba(240, 120, 20, ' + a + ')';
+  }
+  // Chauves-souris : traversent le bandeau jaune, sous le menu, et passent derrière le titre et la tête.
+  function nouvelleChauve(b, depart) {
+    b.dir = Math.random() < 0.5 ? 1 : -1;
+    b.s = taille * (1.2 + Math.random() * 0.9);
+    b.x = depart ? Math.random() * W : (b.dir > 0 ? -b.s * 2 : W + b.s * 2);
+    b.y = H * (0.13 + Math.random() * 0.24);
+    b.v = taille * (0.12 + Math.random() * 0.12);
+    b.p = Math.random() * 6.28;
+    return b;
+  }
+  function dessinerChauve(b, t) {
+    var s = b.s, ail = Math.sin(t / 85 + b.p) * 0.55, yy = b.y + Math.sin(t / 420 + b.p) * s * 0.4;
+    if (devant(b.x, yy) || b.x < W * 0.42) return;
+    x.save(); x.translate(b.x, yy);
+    x.fillStyle = 'rgba(24, 18, 14, 0.82)';
+    for (var c2 = -1; c2 <= 1; c2 += 2) {
+      x.beginPath(); x.moveTo(0, -s * 0.15);
+      x.quadraticCurveTo(c2 * s * 0.7, -s * (0.55 + ail), c2 * s * 1.5, -s * ail * 0.9);
+      x.quadraticCurveTo(c2 * s * 1.05, s * 0.05, c2 * s * 0.75, s * 0.25);
+      x.quadraticCurveTo(c2 * s * 0.5, s * 0.05, c2 * s * 0.3, s * 0.3);
+      x.quadraticCurveTo(c2 * s * 0.15, s * 0.1, 0, s * 0.25);
+      x.closePath(); x.fill();
+    }
+    x.beginPath(); x.ellipse(0, 0, s * 0.18, s * 0.3, 0, 0, 6.29); x.fill();
+    x.beginPath(); x.moveTo(-s * 0.14, -s * 0.2); x.lineTo(-s * 0.1, -s * 0.45); x.lineTo(-s * 0.02, -s * 0.24);
+    x.lineTo(s * 0.02, -s * 0.24); x.lineTo(s * 0.1, -s * 0.45); x.lineTo(s * 0.14, -s * 0.2); x.fill();
+    x.restore();
+  }
+  // Silhouette du portrait, en proportions de la photo : la pluie passe derrière, jamais devant.
+  function devant(px, py) {
+    var u = px / W, v = py / H;
+    var dx = (u - 0.498) / 0.05, dy = (v - 0.16) / 0.11;
+    if (dx * dx + dy * dy < 1) return true;            // tête
+    if (v > 0.23 && u > 0.36 && u < 0.64) return true;  // buste, bras et jambes
+    if (v > 0.23 && v < 0.5 && u > 0.24 && u < 0.76) return true; // bras ouverts
+    return false;
+  }
+  function dimensionner() {
+    var r = c.getBoundingClientRect(); W = r.width; H = r.height;
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    taille = Math.max(10, Math.round(W / 110));
+    var nb = Math.round(W / taille * 0.32);
+    gouttes = []; for (var i = 0; i < nb; i++) gouttes.push(nouvelleGoutte({}, true));
+    chauves = []; if (halloween) for (var j = 0; j < 4; j++) chauves.push(nouvelleChauve({}, true));
+    x.font = '500 ' + taille + 'px "IBM Plex Mono", ui-monospace, Menlo, monospace';
+    x.textAlign = 'center';
+  }
+  function image(t) {
+    requestAnimationFrame(image);
+    if (!visible || document.hidden || t - dernier < 33) return;
+    dernier = t;
+    x.clearRect(0, 0, W, H);
+    for (var i = 0; i < gouttes.length; i++) {
+      var g = gouttes[i];
+      g.y += g.v;
+      if (Math.random() < 0.04) g.car[Math.floor(Math.random() * g.n)] = Math.random() < 0.5 ? '0' : '1';
+      for (var k = 0; k < g.n; k++) {
+        var yy = g.y - k * taille * 1.05;
+        if (yy < -taille || yy > H + taille || devant(g.x, yy)) continue;
+        var alpha = g.a * (1 - k / g.n);
+        x.fillStyle = couleur(g, k === 0, k === 0 ? Math.min(1, alpha * 1.6) : alpha);
+        x.fillText(g.car[k], g.x, yy);
+      }
+      if (g.y - g.n * taille > H) nouvelleGoutte(g, false);
+    }
+    for (var b = 0; b < chauves.length; b++) {
+      var ch = chauves[b];
+      ch.x += ch.v * ch.dir;
+      dessinerChauve(ch, t);
+      if (ch.x < -ch.s * 3 || ch.x > W + ch.s * 3) nouvelleChauve(ch, false);
+    }
+  }
+  dimensionner();
+  window.addEventListener('resize', function () { clearTimeout(c._t); c._t = setTimeout(dimensionner, 150); });
+  if (window.IntersectionObserver) new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(c);
+  requestAnimationFrame(image);
+})();
+</script>
+<!-- SITE:RECHERCHE:JS --><script>
+  // Cartes de la recherche action : un clic retourne la carte, sauf sur un lien.
+  document.querySelectorAll('.rc-carte').forEach(function (carte) {
+    var recto = carte.querySelector('.rc-recto'), verso = carte.querySelector('.rc-verso');
+    var bouton = carte.querySelector('.rc-retourner');
+    function poser(r) {
+      carte.classList.toggle('retournee', r);
+      bouton.setAttribute('aria-expanded', r ? 'true' : 'false');
+      verso.setAttribute('aria-hidden', r ? 'false' : 'true');
+      recto.setAttribute('aria-hidden', r ? 'true' : 'false');
+      verso.querySelectorAll('a, button').forEach(function (el) { el.tabIndex = r ? 0 : -1; });
+      bouton.tabIndex = r ? -1 : 0;
+    }
+    poser(false);
+    carte.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      var r = !carte.classList.contains('retournee');
+      poser(r);
+      (r ? carte.querySelector('.rc-revenir') : bouton).focus({ preventScroll: true });
+    });
+  });
+  // Textes alternatifs des images, suivis par le bouton de langue.
+  document.getElementById('langToggle').addEventListener('click', function () {
+    document.querySelectorAll('.rc-recto img').forEach(function (img) {
+      if (!img.dataset.altFr) img.dataset.altFr = img.alt;
+      img.alt = document.documentElement.lang === 'en' ? img.dataset.altEn : img.dataset.altFr;
+    });
+  });
+</script>
+</body>
+</html>

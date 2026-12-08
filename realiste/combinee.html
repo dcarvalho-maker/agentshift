@@ -90,8 +90,20 @@
     .ecran { left: 50%; top: calc(env(safe-area-inset-top, 0px) + 84px); height: 52svh; border-width: 5px; border-radius: 26px;
       transform: translateX(-50%) rotate(-2deg); }
     .actions .bouton { flex: 1 1 auto; justify-content: center; }
-    .entete { padding-left: var(--e-3); }
-    .entete .bouton { font-size: var(--t-xs); }
+    /* En-tête resserré : une pilule de 44 px collée au haut, pour ne plus couvrir
+       les cartes incrustées dans le haut des images. */
+    .entete { top: calc(var(--e-2) + env(safe-area-inset-top, 0px)); left: var(--e-2); right: max(var(--e-2), env(safe-area-inset-right, 0px));
+      padding: var(--e-1) var(--e-1) var(--e-1) var(--e-3); gap: var(--e-2); }
+    .marque { font-size: var(--t-s); }
+    .marque i { width: 9px; height: 9px; }
+    .entete .bouton { min-height: 36px; padding: 0 var(--e-3); font-size: var(--t-xs); }
+    /* Plans larges (HALF, Contact) : le sujet tient sur toute la largeur de l’image.
+       On réduit la hauteur du cadre pour garder le plan entier, fondu vers le bas. */
+    .plan--large .scene img, .plan--large .scene video {
+      top: calc(52px + env(safe-area-inset-top, 0px)); bottom: auto; height: var(--cadre-m, 60svh);
+      object-position: var(--point-m, 50% 50%);
+      -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+    .plan--large .texte { padding-top: calc(var(--cadre-m, 60svh) - 4svh); }
   }
 </style>
 </head>
@@ -233,7 +245,7 @@
     </article></div>
   </section>
 
-  <section class="plan" id="half" style="--point: 62% 50%; --point-m: 56% 50%">
+  <section class="plan plan--large" id="half" style="--point: 62% 50%; --point-m: 66% 50%">
     <div class="scene">
       <img src="medias/projet-half.webp" alt="Sur un chantier au bord d’un champ, la base mobile HALF, un plateau bas en bouleau sur quatre roues motrices et directrices, transporte une caisse de bois à côté d’un ouvrier." loading="lazy">
       <video data-defile data-src="medias/projet-half.mp4" data-src-m="medias/m/projet-half.mp4" muted playsinline preload="none" aria-hidden="true"></video>
@@ -246,7 +258,7 @@
   </section>
 
   <!-- 10 · Contact -->
-  <section class="plan" id="contact" style="--point: 66% 50%; --point-m: 82% 50%">
+  <section class="plan plan--large" id="contact" style="--point: 66% 50%; --point-m: 88% 50%; --cadre-m: 50svh">
     <div class="scene">
       <img src="medias/contact-table.webp" alt="Au premier plan, un téléphone affiche l’alerte « Visio · 45 minutes, votre appel commence ». Au fond, David Carvalho lève la tête de son ordinateur." loading="lazy">
       <video data-defile data-src="medias/contact-table.mp4" data-src-m="medias/m/contact-table.mp4" muted playsinline preload="none" aria-hidden="true"></video>

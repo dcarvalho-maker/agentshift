@@ -23,6 +23,15 @@ Le premier contact est un appel de 45 minutes. Le client peut envoyer un devis,
 
 Des dirigeants de TPE et de PME (de 6 à 80 personnes dans les cas décrits sur le site) : un atelier dont le chef part à la retraite avec trente ans de tour de main, une PME de services dont le savoir n’est écrit nulle part, une PME industrielle dont les équipes s’épuisent sur des tâches répétitives, une TPE sans DSI.
 
+## Reprendre un atelier à 2
+
+Une page distincte des paliers ci-dessus, pour 3 personnes : celle qui débute, le cadre en reconversion et le dirigeant d’atelier qui cherche la relève. L’un apprend le geste, l’autre tient les clients et les comptes, l’ancien transmet, et l’IA prépare le papier (devis, plan, fiche de débit).
+
+- **Parcours proposé** : 1 appel de 45 minutes, 1 journée en atelier, 5 jours d’essai à 2, 3 mois de marche à blanc, puis l’offre. Chaque étape peut s’arrêter.
+- **État au 15 décembre 2026** : proposition. Aucun binôme n’est encore formé, aucun atelier d’accueil n’est confirmé, aucun gain de temps n’est mesuré.
+- **Relevé du 15 décembre 2026 au registre des entreprises** : 4 901 ateliers de fabrication de 6 à 49 salariés, sur 12 566, ont au moins 1 dirigeant de 55 ans ou plus. L’âge ne dit pas l’intention de céder.
+- **Liquidations** : la page affiche chaque jour, sans nom, les ateliers relevés au BODACC. AgentShift ne vend pas d’atelier et ne représente aucun liquidateur.
+
 ## David Carvalho
 
 Vingt-cinq ans de conception de systèmes complexes, dans quatre industries. Philips Design (2000–2008, Senior Designer), Dassault Systèmes (2008–2014, Directeur Design Studio), Orange Group (2014–2018, Directeur Vision & Design), Pininfarina (2018–2024, SVP Experience Design). Depuis, AgentShift : l’organisation cognitive, livrée par tranches. Son métier n’a pas changé : rendre l’invisible lisible et l’innovant adoptable.
@@ -39,6 +48,7 @@ Il teste sur ses propres projets ce qu’il propose à ses clients. Chaque état
 
 - [Accueil](https://agentshift.pro/) : la position, la boucle des agents, les trois paliers, les projets et la réservation d’un appel.
 - [Parcours, paliers et questions](https://agentshift.pro/classique.html) : le détail des paliers, le parcours de David Carvalho, les questions que posent les dirigeants. Version anglaise : https://agentshift.pro/en/classique.html.
+- [Reprendre un atelier à 2](https://agentshift.pro/ateliers/) : reconversion de cadre, premier métier ou relève à trouver, les ateliers en liquidation du jour et 7 questions avec leurs réponses.
 - [Golden dataset pour PME](https://agentshift.pro/golden-dataset-pme.html) : ce qu’est un jeu de référence, comment il se construit en 8 à 20 jours, ce que le client garde.
 - [Configurateur](https://agentshift.pro/configurateur.html) : choisir son ambition, décrire sa matière, et obtenir le palier, le prix, le délai et la condition d’arrêt, sans e-mail.
 

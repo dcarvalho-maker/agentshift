@@ -703,6 +703,7 @@
   .rc-pied { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
   .rc-lien { font-family: var(--font-display); font-weight: 700; font-size: 0.82rem; color: var(--gold); text-decoration: none; }
   .rc-lien:hover { color: var(--gold-light); }
+  html[lang="en"] .rc-lien-fr { display: none; } /* page en français seulement */
   .rc-lien-attente { color: var(--text-muted); font-weight: 600; }
   @media (max-width: 900px) { .rc-grille { grid-template-columns: 1fr; max-width: 30rem; margin-inline: auto; } }
   @media (prefers-reduced-motion: reduce) {
@@ -737,7 +738,7 @@
   </video>
   <canvas class="hero-pluie" aria-hidden="true"></canvas>
   <div class="hero-title-overlay">
-    <h1 data-fr="Un modèle public<br>connaît le résultat.<br><span>Votre entreprise connaît la manière.</span>" data-en="A public model<br>knows the result.<br><span>Your company knows the way.</span>">Un modèle public<br>connaît le résultat.<br><span>Votre entreprise connaît la manière.</span></h1>
+    <h1 data-fr="Un modèle public<br>connaît le résultat.<br><span>Votre entreprise connaît la manière.</span>" data-en="A public model<br>knows the result.<br><span>Your company<br>knows the way.</span>">Un modèle public<br>connaît le résultat.<br><span>Votre entreprise connaît la manière.</span></h1>
     <a href="configurateur.html" class="btn-gold hero-config-btn" data-fr="Évaluer ma matière →" data-en="Assess my material →">Évaluer ma matière →</a>
   </div>
   <div class="hero-cta-bar">
@@ -890,6 +891,7 @@
             <p class="rc-texte" data-fr="Cuisine, dressing, bibliothèque : un seul modèle tient le projet de bout en bout. Le relevé, la conception, le devis, le débit et les fichiers d’usinage en sortent sans ressaisie." data-en="Kitchens, wardrobes, bookcases: one model carries the project end to end. Survey, design, quote, cutting list and machining files all come from it, with no re-keying.">Cuisine, dressing, bibliothèque : un seul modèle tient le projet de bout en bout. Le relevé, la conception, le devis, le débit et les fichiers d’usinage en sortent sans ressaisie.</p>
             <div class="rc-etiquette" data-fr="Pour l’entreprise" data-en="For the business">Pour l’entreprise</div>
             <p class="rc-valeur" data-fr="Le client reçoit un devis illustré, l’atelier ses plans, la machine ses fichiers. Ce qui a été vendu est ce qui est fabriqué." data-en="The customer gets an illustrated quote, the workshop its drawings, the machine its files. What was sold is what gets built.">Le client reçoit un devis illustré, l’atelier ses plans, la machine ses fichiers. Ce qui a été vendu est ce qui est fabriqué.</p>
+            <a class="rc-lien rc-lien-fr" href="/ateliers/">Reprendre un atelier à 2 →</a>
             <p class="rc-etat" data-fr="Prototype logiciel avancé, utilisé par une seule personne (relevé). Site en cours." data-en="Advanced software prototype, used by a single person (measured). Website in progress.">Prototype logiciel avancé, utilisé par une seule personne (relevé). Site en cours.</p>
             <div class="rc-pied">
               <span class="rc-lien rc-lien-attente" data-fr="Site en préparation" data-en="Website in preparation">Site en préparation</span>

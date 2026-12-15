@@ -47,7 +47,7 @@ Il teste sur ses propres projets ce qu’il propose à ses clients. Chaque état
 ## Pages
 
 - [Accueil](https://agentshift.pro/) : la position, la boucle des agents, les trois paliers, les projets et la réservation d’un appel.
-- [Parcours, paliers et questions](https://agentshift.pro/classique.html) : le détail des paliers, le parcours de David Carvalho, les questions que posent les dirigeants. Version anglaise sur la même page.
+- [Parcours, paliers et questions](https://agentshift.pro/classique.html) : le détail des paliers, le parcours de David Carvalho, les questions que posent les dirigeants. Version anglaise : https://agentshift.pro/en/classique.html.
 - [Reprendre un atelier à 2](https://agentshift.pro/ateliers/) : reconversion de cadre, premier métier ou relève à trouver, les ateliers en liquidation du jour et 7 questions avec leurs réponses.
 - [Golden dataset pour PME](https://agentshift.pro/golden-dataset-pme.html) : ce qu’est un jeu de référence, comment il se construit en 8 à 20 jours, ce que le client garde.
 - [Configurateur](https://agentshift.pro/configurateur.html) : choisir son ambition, décrire sa matière, et obtenir le palier, le prix, le délai et la condition d’arrêt, sans e-mail.
